@@ -12,7 +12,7 @@ title: "Teaching"
 
 ### Mini courses
 
-- **2026**: Geometry and Combinatatorics of Rigidity (FU Berlin) <!-- [Young Researchers Conference on Combinatorial Synergies](https://mathconf.eu/yrccs-2026/)-->
+- **2026**: Geometry and Combinatorics of Rigidity (FU Berlin) <!-- [Young Researchers Conference on Combinatorial Synergies](https://mathconf.eu/yrccs-2026/)-->
 
 ### Supervising and Mentoring ###
 

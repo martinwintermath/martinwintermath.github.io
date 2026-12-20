@@ -16,7 +16,7 @@ li {
 
 <img src="img/me.jpg" width="250px" style="margin-left:15px;margin-bottom:15px;float:right"/>
 
-I am a **mathematician**. I am member of the [Nonlinear Algebra](https://www.mis.mpg.de/de/nonlinear-algebra) group at the **Max-Planck-Institute for Mathematics in the Sciences** in Leipzig and principal investigator in the priority program **[Combinatorial Synergies](https://www.combinatorial-synergies.de/)**.
+I am a **mathematician**. I am a member of the [Nonlinear Algebra](https://www.mis.mpg.de/de/nonlinear-algebra) group at the **Max-Planck-Institute for Mathematics in the Sciences** in Leipzig and principal investigator in the priority program **[Combinatorial Synergies](https://www.combinatorial-synergies.de/)**.
 
 My research is in discrete geometry, real algebraic geometry, geometric rigidity, semi-definite optimization, spectral graph theory, algebraic combinatorics and low-dimensional topology.
 <!--My main mathematical interest is **Geometry** in its various forms, in particular, discrete, convex and real algebraic geometry, also touching on many aspects of graph theory, topology and representation theory.-->
@@ -25,7 +25,7 @@ Most recently I am studying the **[Wachspress Geometry](wachspress-geometry.qmd)
 I am principal investigator in the priority program ["Combinatorial Synergies"](https://www.combinatorial-synergies.de/) and my project is *"Wachspress Coordinates - a Bridge between Algebra, Geometry and Combinatorics"*.-->
 I am also leading a [**Lean formalization project**](lean-polyhedra.qmd) about polyhedral geometry and combinatorics.
 
-Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/dirichlet-postdoctoral-program) at TU Berlin. Before I was postdoc at the [University of Warwick](https://warwick.ac.uk/fac/sci/maths/) (UK). I got my PhD from [TU Chemnitz](https://www.tu-chemnitz.de/mathematik/) (Germany) in 2021.
+Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/dirichlet-postdoctoral-program) at TU Berlin. Before that, I was a postdoc at the [University of Warwick](https://warwick.ac.uk/fac/sci/maths/) (UK). I got my PhD from [TU Chemnitz](https://www.tu-chemnitz.de/mathematik/) (Germany) in 2021.
 
 
 **What's new**
@@ -33,7 +33,7 @@ Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/diric
 * Finally, our definition of [**polytopes made it into mathlib**](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Polytope/Basic.html)! This is just the first step, so stay tuned for more.
 * **New preprint.** [*"A relation between Mahler volume and flag number for convex polytopes"*](https://arxiv.org/abs/2610.09990). We give a lower bound for the flag number of a convex polytope in terms of its Mahler volume. It shows that Kalai's flag conjecture is implied by Mahler's conjecture. Assuming the [recently claimed resolution of Mahler's conjecture by OpenAI](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md), this proves Kalai's flag conjecture.
 * **New preprint.** [*"A short polyhedral proof of the infinitesimal Stoker conjecture"*](https://arxiv.org/abs/2609.14645). I also wrote a [second version](pdf/publications/Fast_Track_to_Infinitesimal_Stoker_Alexandrov_version.pdf) using the Alexandrov matrix (not entirely cleaned up yet).
-* It turned out that my [2023 paper](https://arxiv.org/abs/2302.14194) contains **a polytopal proof of Stoker's conjecture**! This was brough to my attention by [Arseniy Akopyan](https://users.mccme.ru/akopyan). I wrote a [short note](pdf/publications/Stokers_conjecture.pdf) about it.
+* It turned out that my [2023 paper](https://arxiv.org/abs/2302.14194) contains **a polytopal proof of Stoker's conjecture**! This was brought to my attention by [Arseniy Akopyan](https://users.mccme.ru/akopyan). I wrote a [short note](pdf/publications/Stokers_conjecture.pdf) about it.
 
 <!--* We just finished the workshop [**"Polyhedra in Lean"**](https://mathconf.eu/pil-fub-2026/) that I co-organized with Georg Loho and Olivia Röhrig at FU Berlin. We had a well-attended two weeks of hands-on coding for the formalization of polyhedral mathematics. It was a huge sucess -- we now have many new contributors to mathlib and our polyhedral repository. Also check out the workshop website for the group photos!
 * I am currently at the [Workshop *Discrete Geometric Structures 2026*](https://www.geometrie.tuwien.ac.at/ig/events/dgs2026/) at **TU Wien** (August 3 -- 7, 2026). On Friday I will give a short talk on how to not worry about non-convexity.-->
@@ -51,8 +51,8 @@ Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/diric
 * I will be speaking in the [General Algebra Seminar](https://ww2.mini.pw.edu.pl/badania/obszary-badawcze/seminaria/?utm_source=chatgpt.com) at **Warsaw University of Technology** (January 14, 2027). I will be speaking on adjoints, canonical forms and Wachspress coordinates.
 * I will speak in the ["Geometry Lunch Seminar"](https://researchseminars.org/seminar/PSUGeometry) at **Pennsylvania State University** (January 20, 2027). My talk will be on rigidity, polytopes and our resolution of Stoker's conjecture.
 * I will be visiting [Klara Stokes](https://www.umu.se/en/staff/klara-stokes/) at **Umeå University** in the week January 25 -- 29, 2027. I will give a seminar talk on formalization, Lean and polyhedra.
-* I will give a talk in the [Geometry and Topology seminar](https://math.uni.lu/geometry/gt_seminar/?utm_source=chatgpt.com) at the **University of Luxembourg** (February 18, 2027). I will be speaking about Lorentzian rigidity and our new short polyhedral proof to Stoker's conjecture.
-* April 19 -- 23, 2027, Thiago Holleben and me are hosting [Yirong Yang](https://sites.google.com/view/yirongyang/home) at MPI Leipzig.
+* I will give a talk in the [Geometry and Topology seminar](https://math.uni.lu/geometry/gt_seminar/?utm_source=chatgpt.com) at the **University of Luxembourg** (February 18, 2027). I will be speaking about Lorentzian rigidity and our new short polyhedral proof of Stoker's conjecture.
+* April 19 -- 23, 2027, Thiago Holleben and I are hosting [Yirong Yang](https://sites.google.com/view/yirongyang/home) at MPI Leipzig.
 * I will be at the [SIAM Conference on Applied Algebraic Geometry](https://www.siam.org/conferences-events/siam-conferences/ag27/) at **Osnabrück University** (July 19 -- 23, 2027). I will be speaking in the minisymposium *"Theoremoids: Machine Mathematics and What We Do With It"*. I am also co-organizing a minisymposium on *"Rigidity Theory"*.
 
 **Selected publications**

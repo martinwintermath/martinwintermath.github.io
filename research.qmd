@@ -31,7 +31,7 @@ My current main project is on the [Wachspress Geometry](wachspress-geometry.qmd)
 
 **Polytopes** can be defined either as the convex hull of finitely many points or as the (bounded) intersection of finitely many halfspaces.
 Their purpose is to generalize polygons and polyhedra to dimensions four and above. As convex bodies they are clearly objects of convex geometry. But their boundary carries an intricate combinatorial structure which makes them accessible by tools of combinatorics. 
-The interplay of the combiantorics and geometry often invovles algebraic geometry.
+The interplay of the combinatorics and geometry often involves algebraic geometry.
 
 Polytope theory is at the core of my mathematical interests and many other questions and topics I work on have some aspect of polytope theory.
 
@@ -50,8 +50,8 @@ I study rigidity theory mostly in the context of polytope theory.
 
 <img src="img/polyhedron.png" width="150px" style="float:left; margin-right:30px"/>
 
-**Spectral graph theory** studies graphs by extracting information from the spectrum of the graph's adjacency matrix or Laplace matrix. **Algebraic graph theory** studies graphs of high symmetry or regularity. Spectral techniques have been established as very powerful tools for algebraic question, and so these topics go hand in hand.
-Spectral graph embeddings can furthermore be used to obtain geometric embeddings of graphs that reflect the graphs combiantorical properties geometrically. I have been working on spectral embeddings of polytope skeleta. A modern core result here is Izmestiev's theorem which states that all polytope skeleta are spectral embeddings of the edge graph.
+**Spectral graph theory** studies graphs by extracting information from the spectrum of the graph's adjacency matrix or Laplace matrix. **Algebraic graph theory** studies graphs of high symmetry or regularity. Spectral techniques have been established as very powerful tools for algebraic questions, and so these topics go hand in hand.
+Spectral graph embeddings can furthermore be used to obtain geometric embeddings of graphs that reflect the graphs' combinatorial properties geometrically. I have been working on spectral embeddings of polytope skeleta. A modern core result here is Izmestiev's theorem which states that all polytope skeleta are spectral embeddings of the edge graph.
 
 
 

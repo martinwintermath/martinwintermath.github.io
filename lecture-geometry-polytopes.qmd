@@ -55,17 +55,17 @@ Eventually we prove the infamous universality theorem.
 
 In the second part we consider polytopes specifically in **dimension three**. 
 We first reprove *Steinitz' theorem* on the combinatorial characterization of 3-polytopes, but in a way that reveals that the realization space (modulo isometries) is homeomorphic to $\Bbb R^E$, where $E$ is the number of edges of the polytope.
-The main tools employed are *Tutte embeddings* and the *Maxwell-Cremona correspondence*, of which we give a detailled account.
+The main tools employed are *Tutte embeddings* and the *Maxwell-Cremona correspondence*, of which we give a detailed account.
 All known constructions of this homeomorphism are highly non-canonical, which raises the question whether canonical parametrizations even exist.
 Partial solutions are known from Teichmüller theory, rigidity theory, the theory of circle packings, etc., and we will discuss some of them.
 
 In the third part we approach realization spaces from the perspective of **rigidity theory**: what metric assumptions guarantee that the realization space (modulo isometries) has isolated points?
 We introduce the core concepts from rigidity theory, including the  *first-order analysis*.
-We give an overview of the vaste landscape of rigidity results and conjectures, including theorems by Cauchy, Dehn, Gluck, Alexandrov, Whiteley, Connelly, Gortler, Minkowski and Stoker.
+We give an overview of the vast landscape of rigidity results and conjectures, including theorems by Cauchy, Dehn, Gluck, Alexandrov, Whiteley, Connelly, Gortler, Minkowski and Stoker.
 We discuss the open problem of spherical Tutte embeddings and draw parallels to both canonical parameters and Wachspress Geometry.
 
 In the last part we discuss the question of **metric reconstruction** of polytopes from partial combinatorial and metric data.
-We use tools from **Wachspress Geometry** (Wachspress coordinates, the Izemstiev matrix and the adjoint) to achieve partial reconstruction results.
+We use tools from **Wachspress Geometry** (Wachspress coordinates, the Izmestiev matrix and the adjoint) to achieve partial reconstruction results.
 
 
 ### Lectures and literature
@@ -73,13 +73,13 @@ We use tools from **Wachspress Geometry** (Wachspress coordinates, the Izemstiev
 * **Lecture 1** (April 17): introduction, realization spaces of polytopes, Lawrence extensions, non-prescribable facets, non-connected realization spaces, universality of realization spaces for polytopes and oriented matroids, von Staudt constructions
     - Bokowski, Ewald, Kleinschmidt; [*"On combinatorial and affine automorphisms of polytopes"*](https://link.springer.com/article/10.1007/BF02760511). (first construction of a combinatorial type with non-realizable symmetries)
     - Richter-Gebert; [*"The Universality Theorems for Oriented Matroids and Polytopes"*](https://www.math.ucdavis.edu/%7Edeloera/MISC/LA-BIBLIO/trunk/Richter-Gebert/Richter10.pdf). (short monograph on universality results in oriented matroids and polytopes)
-    - Richter-Gebert; [*"Realization Spaces of Polytopes"*](https://science-to-touch.com/Articles/jrg/19_RealizationSpaces.pdf). (a much more elababorate monograph on realization spaces of polytopes)
+    - Richter-Gebert; [*"Realization Spaces of Polytopes"*](https://science-to-touch.com/Articles/jrg/19_RealizationSpaces.pdf). (a much more elaborate monograph on realization spaces of polytopes)
     - Adiprasito, Padrol; [*"The universality theorem for neighborly polytopes"*](https://link.springer.com/article/10.1007/s00493-016-3253-9).
 
 * **Lecture 2** (April 22): zonotopal universality, universality of 6-polytopes, projectively unique polytopes, compact realization spaces and applications to Kalai's conjectures
     - Ziegler; [*"Non-rational configurations, polytopes, and surfaces"*](https://arxiv.org/abs/0710.4453).
     - Adiprasito, Ziegler; [*"Many projectively unique polytopes*"](https://link.springer.com/article/10.1007/s00222-014-0519-y). (construction of infinitely many projectively unique polytopes in dimension 69)
 
-* **Lecture 3** (May 6): realization spaces of 3-polytopes, Legrende-Steinitz theorem, circle-packing theorem, stresses, Maxwell-Cremona correspondence
+* **Lecture 3** (May 6): realization spaces of 3-polytopes, Legendre-Steinitz theorem, circle-packing theorem, stresses, Maxwell-Cremona correspondence
 
 * **Lecture 4** (May 11): Tutte embeddings, dimension computation for the realization space, canonical realizations, Rivin's theorem for ideal hyperbolic polyhedra
