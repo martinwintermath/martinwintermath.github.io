@@ -1,0 +1,91 @@
+---
+#title: "Martin **Winter**, PhD"
+---
+
+<style>
+li {
+  margin: 5px 0;
+}
+</style>
+
+<span style="font-size:16pt;">**Martin Winter**, PhD</span>
+<br>
+<!--<martin.winter@tu-berlin.de>-->
+<!--<winter@math.tu-berlin.de>-->
+<martin.winter@mis.mpg.de>
+
+<img src="img/me.jpg" width="250px" style="margin-left:15px;margin-bottom:15px;float:right"/>
+
+I am a **mathematician**. I am member of the [Nonlinear Algebra](https://www.mis.mpg.de/de/nonlinear-algebra) group at the **Max-Planck-Institute for Mathematics in the Sciences** in Leipzig and principal investigator in the priority program **[Combinatorial Synergies](https://www.combinatorial-synergies.de/)**.
+
+My research is in discrete geometry, real algebraic geometry, geometric rigidity, semi-definite optimization, spectral graph theory, algebraic combinatorics and low-dimensional topology.
+<!--My main mathematical interest is **Geometry** in its various forms, in particular, discrete, convex and real algebraic geometry, also touching on many aspects of graph theory, topology and representation theory.-->
+Most recently I am studying the **[Wachspress Geometry](wachspress-geometry.qmd)** of convex polytopes.
+<!--
+I am principal investigator in the priority program ["Combinatorial Synergies"](https://www.combinatorial-synergies.de/) and my project is *"Wachspress Coordinates - a Bridge between Algebra, Geometry and Combinatorics"*.-->
+I am also leading a [**Lean formalization project**](lean-polyhedra.qmd) about polyhedral geometry and combinatorics.
+
+Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/dirichlet-postdoctoral-program) at TU Berlin. Before I was postdoc at the [University of Warwick](https://warwick.ac.uk/fac/sci/maths/) (UK). I got my PhD from [TU Chemnitz](https://www.tu-chemnitz.de/mathematik/) (Germany) in 2021.
+
+
+**What's new**
+
+* Finally, our definition of [**polytopes made it into mathlib**](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Polytope/Basic.html)! This is just the first step, so stay tuned for more.
+* **New preprint.** [*"A relation between Mahler volume and flag number for convex polytopes"*](https://arxiv.org/abs/2610.09990). We give a lower bound for the flag number of a convex polytope in terms of its Mahler volume. It shows that Kalai's flag conjecture is implied by Mahler's conjecture. Assuming the [recently claimed resolution of Mahler's conjecture by OpenAI](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md), this proves Kalai's flag conjecture.
+* **New preprint.** [*"A short polyhedral proof of the infinitesimal Stoker conjecture"*](https://arxiv.org/abs/2609.14645). I also wrote a [second version](pdf/publications/Fast_Track_to_Infinitesimal_Stoker_Alexandrov_version.pdf) using the Alexandrov matrix (not entirely cleaned up yet).
+* It turned out that my [2023 paper](https://arxiv.org/abs/2302.14194) contains **a polytopal proof of Stoker's conjecture**! This was brough to my attention by [Arseniy Akopyan](https://users.mccme.ru/akopyan). I wrote a [short note](pdf/publications/Stokers_conjecture.pdf) about it.
+<!--* We just finished the workshop [**"Polyhedra in Lean"**](https://mathconf.eu/pil-fub-2026/) that I co-organized with Georg Loho and Olivia Röhrig at FU Berlin. We had a well-attended two weeks of hands-on coding for the formalization of polyhedral mathematics. It was a huge sucess -- we now have many new contributors to mathlib and our polyhedral repository. Also check out the workshop website for the group photos!
+* I am currently at the [Workshop *Discrete Geometric Structures 2026*](https://www.geometrie.tuwien.ac.at/ig/events/dgs2026/) at **TU Wien** (August 3 -- 7, 2026). On Friday I will give a short talk on how to not worry about non-convexity.-->
+<!--* **New preprint.** [*"Shallower ReLU Network Representations via Exact Linear Algebra"*](https://arxiv.org/abs/2607.21651) (with Kilian Rueß, Gennadiy Averkov, Florestan Brunck, Moritz Grillo, Christoph Hertrich, Georg Loho, Jack Stade, Moritz Stargalla and Matthew Sun). We prove that a ReLU network can represent the maximum of 10 real numbers with onyl two hidden layers.-->
+<!--* **New preprint.** [*"Second-order rigidity of coned polytope frameworks and the stress-flex conjecture from a vector-valued Schläfli formula"*](https://arxiv.org/abs/2607.14878) (with Eleni Pachyli and Roman Prosanov). We derive the weak stress-flex conjecture (for the Wachspress stress) from a vector valued Schläfli-type formula, for which we give a new discrete-geometric proof. From this we prove that coned polytope frameworks are prestress stable.
+* **New preprint.** [*"Deformations and second-order rigidity of polytopes"*](https://arxiv.org/abs/2607.09252) (with Matthias Adrian-Himmelmann and Zhen Zhang). We develop a second-order theory for polytope rigidity and use it to decide the rigidity of previously open cases.-->
+
+**What's coming**
+
+<!--* I will participate in the Conference ["Positive Geometry Beyond Physics"](https://www.mis.mpg.de/events/series/positive-geometry-beyond-physics) at **MPI Leipzig** (October 21 -- 23, 2026).
+* I will be at the ["Ten Years Nonlinear Algebra"](https://www.mis.mpg.de/events/series/ten-years-nonlinear-algebra) anniversery conference at **MPI Leipzig** (January 11 -- 12, 2027).-->
+* I will give a 10-minute pitch at the online "AI in Rigidity" meeting on December 21, 2026. I will speak about how AI brought up rigidity in a curve fitting problem, where I did not expect to find any.
+* I will be speaking in the [General Algebra Seminar](https://ww2.mini.pw.edu.pl/badania/obszary-badawcze/seminaria/?utm_source=chatgpt.com) at **Warsaw University of Technology** (January 14, 2027). I will be speaking on adjoints, canonical forms and Wachspress coordinates.
+* I will speak in the ["Geometry Lunch Seminar"](https://researchseminars.org/seminar/PSUGeometry) at **Pennsylvania State University** (January 20, 2027). My talk will be on rigidity, polytopes and our resolution of Stoker's conjecture.
+* I will be visiting [Klara Stokes](https://www.umu.se/en/staff/klara-stokes/) at **Umeå University** in the week January 25 -- 29, 2027. I will give a seminar talk on formalization, Lean and polyhedra.
+* I will give a talk in the [Geometry and Topology seminar](https://math.uni.lu/geometry/gt_seminar/?utm_source=chatgpt.com) at the **University of Luxembourg** (February 18, 2027). I will be speaking about Lorentzian rigidity and our new short polyhedral proof to Stoker's conjecture.
+* April 19 -- 23, 2027, Thiago Holleben and me are hosting [Yirong Yang](https://sites.google.com/view/yirongyang/home) at MPI Leipzig.
+* I will be at the [SIAM Conference on Applied Algebraic Geometry](https://www.siam.org/conferences-events/siam-conferences/ag27/) at **Osnabrück University** (July 19 -- 23, 2027). I will be speaking in the minisymposium *"Theoremoids: Machine Mathematics and What We Do With It"*. I am also co-organizing a minisymposium on *"Rigidity Theory"*.
+
+**Selected publications**
+
+* *The canonical form, scissors congruence and adjoint degrees of polytopes* [[arXiv](https://arxiv.org/abs/2508.04275)]
+<br>
+with Tom Baumbach, Ansgar Freyer and Julian Weigert 
+* *Rigidity, Tensegrity and Reconstruction of Polytopes under Metric Constraints* [[arXiv](https://arxiv.org/abs/2302.14194), [journal](https://doi.org/10.1093/imrn/rnad298)]
+<br>
+This paper won the **FSEM Post-Doctoral Research Prize 2024** from the University of Warwick
+* *Kalai's $3^d$ conjecture for unconditional and locally anti-blocking polytopes* [[arXiv](https://arxiv.org/abs/2308.02909), [journal](https://www.ams.org/journals/proc/2025-153-01/S0002-9939-2024-16909-4)]
+<br>
+with Raman Sanyal
+* *"Rigidity of polytopes with edge length and coplanarity constraints"* [[arXiv](https://arxiv.org/abs/2505.00874), [journal](https://academic.oup.com/imrn/article-abstract/doi/10.1093/imrn/rnag055/8633018?utm_source=authortollfreelink&utm_campaign=imrn&utm_medium=email)]
+<br> 
+with Matthias Adrian-Himmelmann and Bernd Schulze
+
+Follow me on **Mathstodon**: [@MWinter](https://mathstodon.xyz/@MWinter).
+
+I am an active user of the **StackExchange** network.
+Here are links to my mathematical profiles:
+
+ * [MathOverflow](https://mathoverflow.net/users/108884)
+ * [Math.StackExchange](https://math.stackexchange.com/users/415941)
+
+
+<p style="text-align: center; margin-top:2em">
+<img height="2em"/>
+<img width="2.5%"/>
+<a href="https://www.combinatorial-synergies.de"><img src="img/BWM-farbig-typo-schwarz.svg" width="32%"/></a>
+<img width="2.5%"/>
+<a href="https://www.mis.mpg.de/de/"><img src="img/mpi_mis.svg" width="55%"/></a>
+</p>
+
+<!--<p style="text-align: right; margin-top:-1em">
+<a href="https://mathplus.de/"><img src="img/Math+Logo_RGB.png" width="30%" style="top:-1em"/></a>
+<img width="4%"/>
+<a href="https://www.tu.berlin/math"><img src="img/tu_berlin.svg" width="22%"/></a>
+</p>-->

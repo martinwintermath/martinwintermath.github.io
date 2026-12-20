@@ -1,0 +1,18 @@
+---
+title: "Blog"
+listing:
+  contents: blog-posts
+  fields: [date,title, description, image]
+  sort: "date desc"
+  type: grid # default
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  image-height: 120px
+#page-layout: full
+#title-block-banner: true
+---
+
+I write about temporary interests, favorite open problems, neat arguments, random mathematical thoughts, things I want to remember, and stuff that is too little for a paper and too specific for Wikipedia.
+
+---

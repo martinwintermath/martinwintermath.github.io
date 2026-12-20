@@ -1,0 +1,20 @@
+---
+title: "AI Math"
+---
+
+The availability of modern AI tools allows me to produce [resultoids](https://mathe.social/@tomkalei/117274073192673582) faster than I can write papers. These are far from publication ready, and I will not upload them to arXiv (though I plan to turn many of them into papers eventually). My personal vision for the future is that of "Pluribus mathematics", named after the TV series in which humanity becomes a hive mind. Igor Pak [describes it as follows](https://igorpak.wordpress.com/):
+
+> Imagine a Pluribus-like world, where every idea you come up with, every lemma you write, every question you ask over the phone, WhatsApp or by email becomes instantly accessible to everyone else. In that world, there is no clear authorship of anything. If you solve a problem, within seconds it can be “independently solved” by 10 other people who pushed a button.
+
+For this reason I am going to share these preliminary results in their raw form already here, for everyone (human or AI) to see, check and use, assuming proper attribution and transparency about their origin.
+
+### Resultoids ###
+
+- <div>"*A self-dual polytope without a self-polar realization"* ([pdf](pdf/aimath/self-dual/self-dual-without-self-polar.pdf), [supp](pdf/aimath/self-dual/self-dual-without-self-polar.zip))</div> 
+This answers a [question by Jensen](https://arxiv.org/abs/1902.00784). The idea is interesting: one constructs a 10-dimensional polytope, one face of which is the 4-dimensional BEK-polytope that has a non-realizable symmetry. One can prove that every self-polar realization must realize this forbidden symmetry.
+
+- <div>*"Exact universality for projective realization spaces of oriented matroids"* ([pdf](pdf/aimath/universality/universality.pdf), [py](pdf/aimath/universality/circle_construction.py), [json](pdf/aimath/universality/circle_lawrence_sparse.json))</div> 
+We prove a universality theorem for oriented matroids and polytopes that prescribes the realization space up to *rational equivalence*, not only stable equivalence. The tradeoff is that we do not know how to bound the rank of the oriented matroid. Whether it can be bounded remains as an open question.
+
+- <div>*"Many new edge-transitive convex polytopes"* ([pdf](pdf/aimath/new-edge-transitive/many-new-edge-transitive-convex-polytopes.pdf), [supp](pdf/aimath/new-edge-transitive/many-new-edge-transitive-convex-polytopes-supplement.zip))</div> 
+In my PhD thesis I asked whether there are any edge-transitive polytopes beyond the ones generated from finite reflection groups. In this writeup we report on two new infinite families and eight new exceptional constructions. Three of them were [discovered with Chayim Lowen](https://mathoverflow.net/a/512310/108884).

@@ -1,0 +1,330 @@
+---
+title: "Publications"
+---
+
+<style type="text/css">
+    tr.pub {
+        border-top: 1px solid lightgray;
+    }
+    tr.pub ul {
+        margin: 0px;
+    }
+    tr.pub td {
+        padding-top: 10px; 
+        padding-bottom: 10px;
+    }
+    td.pub {
+        text-align: right;
+        vertical-align: top;
+        min-width: 150px;
+        margin-right: 30px;
+    }
+    li {
+    margin: 5px 0;
+    }
+</style>
+
+<!--
+*"Rigidity of polytopes with edge length and coplanarity constraints"*
+<br>
+with Matthias Himmelmann and Bernd Schulze
+<br>
+[[arXiv](https://arxiv.org/abs/2505.00874)]
+<a data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+more ...
+</a>
+<br>
+<div class="collapse" id="collapseExample">
+Some placeholder content for the collapse component. This panel is hidden by default but revealed when the user activates the relevant trigger.
+</div>
+-->
+
+I always recommend to read the **arXiv version** of my articles.
+
+<table style="margin-bottom:30px;">
+<tbody>
+
+<tr class="pub"><td>
+- *Rational barycentric coordinates and low degree adjoints*
+<br>
+with Tom Baumbach
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2611.02110)]
+</td></tr>
+
+<tr class="pub"><td>
+- *An algebraic proof of 1-extension*
+<br>
+with Alexander Heaton
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2610.31212)]
+</td></tr>
+
+<tr class="pub"><td>
+- *A relation between Mahler volume and flag number for convex polytopes*
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2610.09990)]
+</td></tr>
+
+<tr class="pub"><td>
+- *A short polyhedral proof of the infinitesimal Stoker conjecture*
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2609.14645), [2](pdf/publications/Fast_Track_to_Infinitesimal_Stoker_Alexandrov_version.pdf)]
+</td></tr>
+
+<tr class="pub"><td>
+- *Shallower ReLU Network Representations via Exact Linear Algebra*
+<br>
+with Kilian Rueß, Gennadiy Averkov, Florestan Brunck, Moritz Grillo, Christoph Hertrich, Georg Loho, Jack Stade, Moritz Stargalla and Matthew Sun
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2607.21651)]
+</td></tr>
+
+<tr class="pub"><td>
+- *Second-order rigidity of coned polytope frameworks and the stress-flex conjecture from a vector-valued Schläfli formula*
+<br>
+with Eleni Pachyli and Roman Prosanov
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2607.14878)]
+</td></tr>
+
+<tr class="pub"><td>
+- *Deformations and second-order rigidity of polytopes*
+<br>
+with Matthias Adrian-Himmelmann and Zhen Zhang
+</td><td class="pub">
+[[arxiv](https://arxiv.org/abs/2607.09252)]
+</td></tr>
+
+<tr class="pub"><td>
+- *The canonical form, scissors congruence and adjoint degrees of polytopes*
+<br>
+with Tom Baumbach, Ansgar Freyer and Julian Weigert
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2508.04275)]
+</td>
+</tr>
+
+<tr class="pub"><td>
+- *Rigidity of polytopes with edge length and coplanarity constraints*
+<br>
+with Matthias Adrian-Himmelmann and Bernd Schulze
+<br>
+International Mathematics Research Notices (2026) 
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2505.00874)]
+<br>
+[[link](https://academic.oup.com/imrn/article-abstract/doi/10.1093/imrn/rnag055/8633018?utm_source=authortollfreelink&utm_campaign=imrn&utm_medium=email)]
+</td>
+</tr>
+
+<tr class="pub"><td>
+- *When do graph covers preserve the clique dynamics of infinite graphs?* 
+<br>
+with Anna M. Limbach
+<br>
+Matemática Contemporânea (2025)
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2503.22893)]
+<br>
+[[link](https://link.springer.com/article/10.1007/s44425-025-00021-8)]
+</td>
+</tr>
+
+<tr class="pub"><td>
+- *On 2-complexes embeddable in 4-space, and the excluded minors of their underlying graphs* 
+<br>
+with Agelos Georgakopoulos
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2408.12681)]
+</td>
+</tr>
+
+<tr class="pub"><td>
+- *Energies on coned convex polytopes*
+<br>
+with Robert Connelly, Steven J. Gortler and Louis Theran
+</td><td class="pub">
+[[preprint](pdf/publications/energies_on_coned_polytopes.pdf)]
+</td></tr>
+
+<tr class="pub"><td>
+- *The stress-flex conjecture*
+<br>
+with Robert Connelly, Steven J. Gortler and Louis Theran
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2404.15590)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Kalai's $3^d$ conjecture for unconditional and locally anti-blocking polytopes* 
+<br>
+with Raman Sanyal
+<br>
+Proceedings of the AMS (2025)
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2308.02909)]
+<br>
+[[link](https://www.ams.org/journals/proc/2025-153-01/S0002-9939-2024-16909-4)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *The clique graphs of the hexagonal lattice - an explicit construction and a short proof of divergence*
+<br>
+Discrete Mathematics (2024) <!--, doi.org/10.1016/j.disc.2024.113912.-->
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2307.11238)]
+<br>
+[[open access](https://www.sciencedirect.com/science/article/pii/S0012365X24000438)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Characterizing Clique Convergence for Locally Cyclic Graphs of Minimum Degree $d\ge 6$*
+<br>
+with Anna M. Limbach
+<br>
+Discrete Mathematics (2024) <!--, doi.org/10.1016/j.disc.2024.114144-->
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2305.00503)]
+<br>
+[[open access](https://www.sciencedirect.com/science/article/pii/S0012365X24002759)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Rigidity, Tensegrity and Reconstruction of Polytopes under Metric Constraints*
+<br>
+International Mathematics Research Notices (2023) 
+<br>
+★ This paper won the **FSEM Post-Doctoral Research Prize 2024** from the University of Warwick<!--, doi.org/10.1093/imrn/rnad298 -->
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2302.14194)]
+<br>
+[[open access](https://doi.org/10.1093/imrn/rnad298)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *(Random) Trees of Intermediate Volume Growth*
+<br>
+with George Kontogeorgiou
+<br>
+Random Structures & Algorithms (2025)
+<br>
+Extended abstract published at Eurocomb (2023)
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2212.01883)]
+<br>
+[[open access](https://onlinelibrary.wiley.com/doi/10.1002/rsa.70035)]
+<br>
+[[extended abstract](https://journals.muni.cz/eurocomb/article/view/35625)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Capturing Polytopal Symmetries by Coloring the Edge-Graph* 
+<br>
+Discrete & Computational Geometry (2023) <!--, doi.org/10.1007/s00454-023-00560-7.-->
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2108.13483)]
+<br>
+[[open access](https://link.springer.com/article/10.1007/s00454-023-00560-7#citeas)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Eigenpolytopes, Spectral Polytopes and Edge-Transitivity* 
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2009.02179)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *The Edge-Transitive Polytopes that are not Vertex-Transitive* 
+<br>
+with Frank Göring
+<br>
+Ars Mathematica Contemporanea (2022) <!--, doi:10.26493/1855-3974.2712.6be-->
+</td><td class="pub">
+[[arXiv](http://arxiv.org/abs/2005.14285)]
+<br>
+[[link](https://amc-journal.eu/index.php/amc/article/view/2712)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Symmetric and Spectral Realizations of Highly Symmetric Graphs* 
+</td><td class="pub">
+[[arXiv](https://arxiv.org/abs/2009.01568)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Classification of Vertex-Transitive Zonotopes* 
+<br>
+Discrete & Computational Geometry (2021) <!--, doi.org/10.1007/s00454-021-00303-6-->
+</td><td class="pub">
+[[arXiv](http://arxiv.org/abs/1912.10469)]
+<br>
+[[pdf](https://rdcu.be/cklMf)]
+<br>
+[[open access](https://link.springer.com/article/10.1007%2Fs00454-021-00303-6)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Geometry and Topology of Symmetric Point Arrangements* 
+<br>
+Linear Algebra and its Applications (2021) <!--, doi.org/10.1016/j.laa.2020.11.017.-->
+</td><td class="pub">
+[[arXiv](http://arxiv.org/abs/1907.11120)]
+<br>
+[[link](https://doi.org/10.1016/j.laa.2020.11.017)]
+</td></tr>
+
+
+<tr class="pub"><td>
+- *Vertex-Facet Assignments for Polytopes* 
+<br>
+with Thomas Jahn
+<br>
+Contributions to Algebra and Geometry (2020) <!--. doi.org/10.1007/s13366-020-00504-9.-->
+</td><td class="pub">
+[[arXiv](http://arxiv.org/abs/1812.08640v3)]
+<br>
+[[open access](https://link.springer.com/article/10.1007%2Fs13366-020-00504-9)]
+</td></tr>
+
+</tbody>
+</table>
+
+#### Theses
+
+* **PhD Thesis:** <br> *Spectral Realizations of Symmetric Graphs, Spectral Polytopes and Edge-Transitivity*. <br> ★ This thesis won the **dissertation award** of TU Chemnitz and was nominated for the **Richard Rado Prize 2022**. <br> [[thesis](pdf/phd/thesis.pdf)] [[slides](pdf/phd/slides.pdf)]
+* **Master thesis:** <br> *Notes on $P(k)$-graphs and the conjecture of Kotzig*. <br> [[thesis](pdf/master_thesis.pdf)]
+
+
+#### Coauthors
+
+* [Alexander Heaton](https://sites.google.com/view/alexander-heaton/home)
+* from the neural polytopes project  (Kilian Rueß, [Gennadiy Averkov](https://www.b-tu.de/fg-algorithmische-mathematik/team/professor), Florestan Brunck, [Moritz Grillo](https://moritzgrillo.gitlab.io/), [Christoph Hertrich](https://christophhertrich.gitlab.io/), [Georg Loho](https://lohomath.github.io/), Jack Stade, Moritz Stargalla and Matthew Sun)
+* [Roman Prosanov](https://sites.google.com/view/rprosanov)
+* [Eleni Pachyli](https://www.vsmath.at/?people=pachyli-eleni)
+* [Zhen Zhang](https://ymsc.tsinghua.edu.cn/en/info/1035/3072.htm)
+* [Ansgar Freyer](https://ansgarfreyer.github.io/)
+* Tom Baumbach
+* [Julian Weigert](https://julian-weigert.science/)
+* [Matthias Adrian-Himmelmann](https://matthiashimmelmann.github.io/)
+* [Bernd Schulze](https://www.lancaster.ac.uk/maths/people/bernd-schulze)
+* [Agelos Georgakopoulos](https://homepages.warwick.ac.uk/~maslar/)
+* [Robert Connelly](https://math.cornell.edu/robert-connelly)
+* [Steven J. Gortler](https://www.eecs.harvard.edu/~sjg/)
+* [Louis Theran](https://theran.lt/)
+* [Raman Sanyal](https://www.math.uni-frankfurt.de/~sanyal/)
+* [Anna M. Limbach](https://www.math2.rwth-aachen.de/limbach)
+* [George Kontogeorgiou](https://sites.google.com/view/george-kontogeorgiou/home)
+* [Frank Göring](https://www.tu-chemnitz.de/mathematik/discrete/goering/)
+* [Thomas Jahn](https://sites.google.com/view/tjah/)

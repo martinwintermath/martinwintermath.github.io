@@ -1,0 +1,34 @@
+---
+title: "Polyhedra in Lean"
+---
+
+<!--<style>
+li {
+  margin: 10px 0;
+}
+</style>-->
+
+I am leading the formalization project **Polyhedra in Lean** which has the goal of developing a robust, general and easy to use implementation of polyhedral geometry and combinatorics in the [Lean proof assistant](https://leanprover-community.github.io/), aiming for integration into [mathlib](https://leanprover-community.github.io/mathlib-overview.html). 
+Together with [Georg Loho](https://lohomath.github.io/) (FU Berlin) I am supervising a PhD and master thesis within the project. 
+
+We are supported by
+
+* Olivia Röhrig (PhD student, Zuse Institute Berlin)
+* Vlad Tsyreklevich (master student, FU Berlin)
+* John Maar (PhD student at TU Berlin)
+* Kilian Rueß (PhD student at UT Nürnberg)
+* Mara Gruß (student at FU Berlin)
+* Valentina Taylor Cerra (student at FU Berlin)
+
+If you are interested in joining, feel free to contact us.
+
+You can find the current status of the project in Olivia's [GitHub repository](https://github.com/ooovi/Polyhedral).
+This project happens in close collaboration with the lean/mathlib community (organized on Zulip), and we are the official assignees of polyhedral mathematics for mathlib.
+See also the [Zulip discussion](https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/Polyhedra.20in.20mathlib/with/573982556) on the topic and the [thread on open PRs](https://leanprover.zulipchat.com/#narrow/channel/144837-PR-reviews/topic/PRs.20for.20polyhedral.20geometry.2Fcombinatorics/with/579450357) for what we are pushing to mathlib right now.
+
+With [Georg Loho](https://lohomath.github.io/) and [Olivia Röhrig](https://iol.zib.de/team/olivia-roehrig.html) we organized a 2-weeks hands-on workshop [**"Polyhedra in Lean"**](https://mathconf.eu/pil-fub-2026/) at FU Berlin (August 24 -- September 4, 2026).
+We had a well-attended two weeks of hands-on coding for the formalization of polyhedral mathematics. It was a huge success -- we now have many new contributors to mathlib and our polyhedral repository.
+
+<img src="img/Conference/pil_group_photo.jpg" width="600px"/>
+
+<img src="img/Conference/pil_group_photo2.jpg" width="600px"/>

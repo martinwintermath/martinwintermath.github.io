@@ -1,1 +1,10 @@
-/blog-posts-no/
+# Generated Quarto output and caches
+/_site/
+/.quarto/
+**/*.quarto_ipynb
+/blog-posts/*/index_files/
+
+# Operating system and temporary files
+.DS_Store
+Thumbs.db
+*.stackdump

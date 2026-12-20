@@ -1,0 +1,90 @@
+---
+title: "Short CV"
+---
+
+<style>
+li {
+  margin: 5px 0;
+}
+</style>
+
+* Since 2026: Principal investigator for DFG project ([SPP 2458](https://www.combinatorial-synergies.de/)) at [Max-Planck-Institute for Mathematics in the Sciences](https://www.mis.mpg.de/de/)
+* 2024 -- 2025: [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/dirichlet-postdoctoral-program) at [TU Berlin](https://www.tu.berlin/math)
+* 2021 -- 2024: Postdoc at the [University of Warwick](https://warwick.ac.uk/fac/sci/maths/) with [Agelos Georgakopoulos](https://homepages.warwick.ac.uk/~maslar/)
+* 2018 -- 2021: Doctorate in Mathematics at [TU Chemnitz](https://www.tu-chemnitz.de/mathematik/) in the group "Algorithmic and Discrete Mathematics" of [Christoph Helmberg](https://www-user.tu-chemnitz.de/~helmberg/)
+<br> Thesis: *Spectral Realizations of Symmetric Graphs, Spectral
+Polytopes and Edge-Transitivity*. <br> [[thesis](pdf/phd/thesis.pdf)], [[slides](pdf/phd/slides.pdf)]
+* 2016 -- 2018: Research fellow at the working group of Computer Graphics at TU Chemnitz
+* 2013 -- 2015: Master in Mathematics with Computer Science (minor in Physics) at TU Chemnitz <br> Thesis: *Notes on $P(k)$-graphs and the conjecture of Kotzig*. <br> [[thesis](pdf/master_thesis.pdf)]
+* 2010 -- 2013: Bachelor in Computational Science at TU Chemnitz (Germany)
+
+Or click here for my [full CV](pdf/cv.pdf) (last updated: May 2025).
+
+<!--
+
+* studied Computational Science (Bachelor) and Mathematics with Computer Science (Master) at TU Chemnitz.
+* worked at the working group of Computer Graphics at TU Chemnitz.
+* obtained my PhD in Mathematics at TU Chemnitz.
+* postdoc at the University of Warwick (UK)
+* Dirichlet fellow at TU Berlin
+* (upcoming, April 2025) principal investigator for my DFG project at the  Max-Planck-Institute for Mathematics in the Sciences in Leipzig (Germany).
+
+
+<span class="comingsoon">more coming soon</span>
+
+-->
+
+<!-- 
+
+### Conferences & Workshops ###
+
+<h5> 2024 </h5>
+
+* Combinatorial Coworkspace (Kleinwalsertal), Talk: *"Wachspress Coordinates - a bridge between algebra, geometry and combinatorics"* (slides)
+* Landscapes of Rigidity Workshop during the RICAM Special Semester on Rigidity and Flexibility (Linz), Talk: *"Rigidity of Polyhedral Spheres beyond Triangulations"* (slides)
+* Workshop on Geometric and Algebraic Combinatorics (Santander), Talk: *"Kalai's 3<sup>d</sup> Conjecture for Coordinate Symmetric Polytopes"* (slides)
+
+<h5> 2023 </h5>
+
+* Birmingham Warwick Joint Combinatorics Seminar (Birmingham), Talk: *"Kalai's 3d Conjecture for Coordinate Symmetric Polytopes"* (slides)
+* British Early Career Mathematicians' Colloquium (Birmingham), Talk: *"Infinite linkless graphs and their forbidden minors"* (slides)
+* Workshop on Geometric Constraints at Fields Institute (Toronto), Talk: *"Rigidity and Tensegrity of Frameworks from Convex Polytopes"* (slides, video)
+* 24 Hours of Combinatorial Synergies (Magdeburg)
+* Graph Rigidity and Application (Lancaster), Talk: *"Rigidity and Tensegrity of Frameworks from Polytopes"* (slides)
+
+<h5> 2022 </h5>
+
+* Symposium on Discrete Mathematics (Hamburg), Talk: *"Using Izmestiev's Theorem - a tool in spectral polytope theory"* (slides)
+* DMV Annual Meeting (FU Berlin), Talk: *"Geometric Expansion and Rigidity Properties of Polytope Skeleta"* (slides)
+* Geometry meets Combinatorics (Bielefeld)
+* LMS Research School on Knowledge Exchange in rigidity, flexibility and applications (Lancaster)
+* 29th British Combinatorial Conference (Lancaster), Talk: *"(Random) Trees of Intermediate Volume Growth"* (slides)
+* Combinatorial Coworkspace (Kleinwalsertal), Talk: *"Expansion Properties of Polytope Skeleta"* (slides)
+
+<h5> 2021 </h5>
+
+* (Polytop)ics (MPI Leipzig, online), Talk: *"Capturing Polytopal Symmetries in the Edge-Graph"* (slides, video)
+DMV-ÖMG Annual Conference (Passau)
+
+<h5> 2020 </h5>
+
+* DMV Annual Conference (Chemnitz), Talk: *"Spectral Graph Theory for Polytopes"* (slides)
+* Combinatorial Coworkspace (Kleinwalsertal), Talk: *"Inscribed Zonotopes and Hyperplane Arrangements with Congruent Chambers"* (slides)
+
+<h5> 2019 </h5>
+
+* Geometry Day (Jena), Talk: *"Edge-Transitive Polytopes"*
+* Colloquium on Combiantorics (Kolkom, Paderborn), Talk: *"Edge-Transitive Polytopes"* (slides)
+* South Eastern Graph Theory Workshop (Chemnitz), Talk: *"Edge-Transitive Polytopes"*
+* Discrete Geometry Day^2 (Budapest), Talk: *"Spectral Methods for Symmetric Polytopes"* (slides)
+* Summer School on Geometric & Algebraic Combinatorics (GAC, Paris)
+* Polytope Spring School (Bochum), Talk: *"Spectral Methods for Symmetric Polytopes"*
+
+<h5> 2018 </h5>
+
+* South Eastern Graph Theory Workshop (Freiberg)
+Geomtry Day (Dresden)
+* South Eastern Graph Theory Workshop (Chemnitz)
+FRICO (Chemnitz), Talk: *"Spectral Methods for Symmetric Polytopes"*
+
+-->

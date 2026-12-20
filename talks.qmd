@@ -1,0 +1,60 @@
+---
+title: "Talks"
+---
+
+<style>
+li {
+  margin: 10px 0;
+}
+</style>
+
+#### 2026 ####
+
+* *"Being non-afraid of non-convexity -- A minimalist framework for geometric PL complexes"*
+  <br>from my talk at the Workshop [*Discrete Geometric Structures 2026*](https://www.geometrie.tuwien.ac.at/ig/events/dgs2026/) at TU Wien ([slides](pdf/slides/2026_vienna.pdf))
+
+* *"Polytope Rigidity -- Generic, Concrete and Universal"*
+  <br>from my talk at the ICMS Workshop [*Rigid Structures in Algebraic Combinatorics and Algebraic Statistics*](https://icms.ac.uk/activities/workshop/rigid_structures_in_algebraic_combinatorics_algebraic_statistics) ([slides](pdf/slides/2026_edinburgh.pdf))
+
+* *"Adjoint degrees and scissors congruence for polytopes"*
+  <br>from my talk at the Algebra Colloquium (April 14) at the Charles University Prague ([slides](pdf/slides/2026_prague.pdf))
+
+* *"Polytope Rigidity -- Generic, Concrete and Universal"*
+  <br>from my talk at the Applied Algebra Seminar (February 25) at TU Braunschweig ([slides](pdf/slides/2026_braunschweig.pdf))
+
+* *"Adjoint degrees and scissors congruence for polytopes"*
+  <br>from my talk at the Obserseminar Kombinatorik (February 10) at the Ruhr-University Bochum ([slides](pdf/slides/2026_bochum.pdf))
+
+
+#### 2025 ####
+
+* *"Two-level polytopes and the conjectures of Mahler and Kalai"* <br>from my talk (November 14) at the [*42th Colloquium on Combinatorics*](https://www.kolkom.de/) in Bielefeld ([slides](pdf/slides/2025_kolkom.pdf))
+* *"Adjoint degrees and scissors congruence for polytopes"*
+  - from my seminar talk (July 1) at the Goether University Frankfurt ([slides](pdf/slides/2025_frankfurt.pdf))
+  - from my seminar talk (June 10) at the University of Kassel ([slides](pdf/slides/2025_kassel.pdf))
+  - from my seminar talk (May 14) at the [Groups of Discrete Mathematics and Algebra](https://tu-freiberg.de/fakultaet1/institute/institut-fuer-diskrete-mathematik-und-algebra) at Freiberg ([slides](pdf/slides/2025_freiberg.pdf))
+  - from my talk (April 25) at the [Nonlinear Algebra seminar](https://www.mis.mpg.de/events/series/seminar-on-nonlinear-algebra) at MPI Leipzig ([slides](pdf/slides/2025_04_Leipzig.pdf))
+* *"Progress on the stress-flex conjecture for coned polytope frameworks"* <br>from my seminar talk (March 14) at ICERM during the special semester on ["Geometry of Materials, Packings and Rigid Frameworks"](https://icerm.brown.edu/program/semester_program/sp-s25) ([slides](pdf/slides/2025_ICERM.pdf))
+* *"The structure of 2-level polytopes"* <br>from my seminar talk (January 22) at the group "Algorithmic Mathematics" at BTU Cottbus-Senftenberg ([slides](pdf/slides/2025_cottbus.pdf))
+* *"Rigidity and Reconstruction of Convex Polytopes -- an Application of Wachspress Geometry"* <br> from by talk (January 8) at the Geometry Seminar at TU Vienna ([slides](pdf/slides/2025_vienna.pdf))
+
+#### 2024 ####
+
+* *"Rigidity and Reconstruction of Convex Polytopes -- an Application of Wachspress Geometry"* <br> from my [MATH+ Spotlight Talk](https://mathplus.de/research-2/spotlight/) ([slides](pdf/slides/2024_berlin_spotlight.pdf))
+* *"The Stress-Flex Conjecture -- A riddle of rigidity in coned polytopes"* <br> from my talk at the Kick-Off Workshop of the SPP 2458 "Combinatorial Synergies" ([slides](pdf/slides/2024_kick_off_Osnabrueck.pdf))
+* *"Wachspress Coordinates - a bridge between algebra, geometry and combinatorics"* <br> from my talk at the Combinatorial Coworkspace in Kleinwalsertal ([slides](pdf/slides/2024_cocow.pdf))
+* *"Rigidity of Polyhedral Spheres beyond Triangulations"* <br> from my talk at the Landscapes of Rigidity Workshop during the RICAM Special Semester on Rigidity and Flexibility in Linz ([slides](pdf/slides/2024_landscapes_of_rigidity_Linz.pdf))
+* *"Wachspress Objects and the Reconstruction of Convex Polytopes from Partial Data"* <br> from my seminar talk at KTH Stockholm ([slides](pdf/slides/2024_kth.pdf))
+* *"Kalai's 3<sup>d</sup> Conjecture for Coordinate Symmetric Polytopes"* <br> from my talk at the Workshop on Geometric and Algebraic Combinatorics in Santander ([slides](pdf/slides/2024_gac_santander.pdf))
+
+#### 2023 ####
+
+<span class="comingsoon">coming soon</span>
+
+#### 2022 ####
+
+<span class="comingsoon">coming soon</span>
+
+#### Older ####
+
+For slides and further information on older talks you can visit my [previous website](https://warwick.ac.uk/fac/sci/maths/people/staff/winter/) at Warwick.

@@ -1,0 +1,123 @@
+---
+title: "Lecture -- Rigidity Theory for Frameworks and Polytopes"
+---
+
+<!--I will teach a 16 week course on *"Rigidity Theory for Frameworks and Polytopes"* at TU Berlin.
+The course will run from October 15th until February 11th. -->
+
+<img src="img/Teaching/flex.svg" width="270px" style="float:right; margin-top:-1em; margin-bottom:1em"/>
+
+<table>
+<tr valign="top">
+    <td>**When**</td>
+    <td>
+        winter semester 2024/25
+        <br>
+        every Tuesday, slot 10am -- 12am (we meet 10:15)
+        <br>
+        October 15th, 2024 -- February 11th, 2025
+    </td>
+</tr>
+<tr valign="top">
+    <td>**Where**$\;\;$</td>
+    <td>
+        TU Berlin
+        <br>
+        MA 751 (Charlottenburg)
+    </td>
+</tr>
+<!--<tr>
+    <td>**First lecture**$\quad$</td>
+    <td>October 15th, 2024</td>
+</tr>
+<tr>
+    <td>**Last lecture**</td>
+    <td>February 11th, 2025</td>
+</tr>-->
+</table>
+
+<!-- https://befragung.tu-berlin.de/evasys/public/online/index/index?online_php=&pswd=WDNWD&ONLINEID=88788216653703123197813128729844126214016 -->
+
+You can find information about the course on [ISIS](https://isis.tu-berlin.de/course/view.php?id=41076) and on [Moses](https://moseskonto.tu-berlin.de/moses/verzeichnis/veranstaltungen/veranstaltung.html?veranstaltung=207713).
+
+### Description ###
+
+*Rigidity* is a classical topic inspired from physics, engineering and architecture; but at the same time full of questions with intrinsically mathematical appeal and beauty.
+
+Classical rigidity theory studies *frameworks* which are graphs that are embedded in Euclidean space with straight-line edges. One should think of them physically as built from rigid metal rods that are connected at universal joints. The central question of rigidity theory is whether a given framework is *flexible* (it can be deformed in such a way that all its edges stay of the same length) or *rigid* (it cannot be deformed in this way). Questions of this nature have a long history in structural engineering, but are also surprisingly ubiquitous in pure mathematics. The question for rigidity turns out intricat, and so many tools have been developed to deal with it, either approximately or in special case. Today mathematicians study many different forms of rigidity (infinitesimal, global, universal, generic, minimal, ...) and many different settings for rigidity (bar-joint frameworks, point-hyperplane frameworks, volume rigidity, but also rigidity of manifolds and polytopes). The subject is intrinsically geometric, using tools from and inspiring results in algebraic geometry, projective geometry, hyperbolic geometry and convex geometry.
+
+In this lecture we start with an introduction to the classical rigidity theory of frameworks which still underlies all modern developments. Beginning from the core definitions we explore the first- and second-order theory. We will take a look at different forms and setting for rigidity, such global and generic rigidity, and also point-hyperplane frameworks and some other forms of rigidity. In the second part of the lecture we focus specifically on rigidity questions that arise in the geometric study of *polytopes*. Here we take a look at classical rigidity results by Cauchy, Dehn, Gluck, Alexandrov and Minkowski, but also modern developments and their connection to *Wachspress Geometry*.
+
+
+### Scope ###
+
+The first half of the lecture (roughly week 1 -- 8) will focus on the classical rigidity theory of frameworks.
+The second half (roughly week 9 -- 16) will explore the rigidity theory of polytopes.
+My goal is to talk about the following topics:
+
+**Frameworks**
+
+* fundamental concept: frameworks, tensegrities, flexes, rigidity (local, global, universal)
+* first-order theory: infinitesimal flexes, stresses, rigidity matrix, projective invariance
+* second-order theory: stress matrix, second-order rigidity, prestress stability, energy interpretation
+* generic rigidity, Maxwell counting condition, rigidity matroid , Laman graphs
+* global rigidity and generic global rigidity
+* frameworks on the sphere, cylinder etc.
+* cross-bracing theorems
+* point-hyperplane frameworks, volume rigidity
+* symmetry-forced rigidity, reduced counts, pure symmetry rigidity
+
+**Polytopes**
+
+* rigidity theorems of Cauchy, Dehn and Gluck; Connelly's flexible spheres, bellow theorem
+* polyhedral frameworks, Tutte embeddings, reciprocal frameworks, the Maxwell-Cremona correspondece
+* rigidity of triangulated surfaces
+* rigidity of non-triangulated surfaces with coplanarity constraints
+* coned polytope frameworks, the Wachspress-Izmestiev stress, stress-flex conjecture
+* uniqueness theorem's of Alexandrov, Minkowski, etc.
+
+### Prerequisites ###
+
+The prerequisits are minimal. I will assume a good grasp of linear algebra and some fundamental graph theory (connectivitiy, planarity, handshaking lemma, etc).
+For the second part of the lecture some background knowledge on polytopes (definition, combinatorics) can be advantageous, but we will also recall the essentials.
+
+### Selected Literature ###
+
+I list here some literature that was used in the preparation of the lecture and that might also be helpful to the interested student as an additional reading source.
+
+**Infinitesimal rigidity and projective transformations**
+
+* I. Izmestiev, [*"Projective Background of the Infinitesimal Rigidity of Frameworks"*](https://link.springer.com/article/10.1007/s10711-008-9339-9)
+
+**Second-order rigidity**
+
+* R. Connelly, W. Whiteley, [*"Second-Order Rigidity and Prestress Stability for Tensegrity Frameworks"*](https://pi.math.cornell.edu/~connelly/pdf/10.1137_S0895480192229236.pdf)
+* R. Connelly, H. Servatius, [*"Higher-Order Rigidity -- What Is the Proper Definition?"*](https://link.springer.com/content/pdf/10.1007/BF02574003.pdf)
+
+**Rigidity of polytopes and polyhedra**
+
+<!--A large part of the material in the polytope section of the lecture is from Igor Pak's excellent book. A PDF version of the book is freely available on his website:-->
+
+* I. Pak, [*"Lectures on Discrete and Polyhedral Geometry"*](https://www.math.ucla.edu/~pak/book.htm) (in particular Chapter 26+)
+
+**Tutte embeddings and the Maxwell-Cremona correspondence**
+
+There is a great course on Graph Theory by Don Sheehy available on YouTube that discusses these topics. Here are links to the relevant videos in the relevant order:
+
+* Laplacians and Electricity [[video](https://www.youtube.com/watch?v=M4f-fDOZByg)]
+* Solving Sub-Laplacian Systems [[video](https://www.youtube.com/watch?v=AnnZypKlhjg)]
+<!--* Spectral Embedding [[video](https://www.youtube.com/watch?v=PcOI9hxYoj0)]-->
+* Tutte's Algorithm part 1 [[video](https://www.youtube.com/watch?v=LzqiL3HbZPQ)]
+* Tutte's Algorithm part 2 [[video](https://www.youtube.com/watch?v=1J-_wFX49f0)]
+* Orienting the Boundary Matrix [[video](https://www.youtube.com/watch?v=xbfoz1LKob0)]
+* The Maxwell-Cremona Correspondence part 1 [[video](https://www.youtube.com/watch?v=kd1pS5bPdSI)]
+* The Maxwell-Cremona Correspondence part 2 [[video](https://www.youtube.com/watch?v=WMPpOHRYUOw)]
+
+### Lecture material ###
+
+I do not intend to provide lecture notes consistently. 
+The material that was made available online can be found here.
+
+* 0 - Introduction ([notes](teaching/rigidity-theory/0-Introduction.pdf))
+* 1 - Frameworks & Rigidity ([notes](teaching/rigidity-theory/1-Frameworks & Rigidity.pdf))
+* I wrote a [blog post](blog-posts/coning-frameworks/index.html) on radial moves in coned frameworks.

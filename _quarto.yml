@@ -1,0 +1,47 @@
+project:
+  type: website
+  render:     
+    - "*.qmd"
+    - "!blog-posts-no/"
+
+website:
+  #title: "Martin **Winter**, PhD"
+  title: "Martin Winter"
+  search: false
+  #output-dir: _site
+  navbar:
+    collapse: true
+    left:
+      # - text: ""
+      #   menu:
+      #     - text: Wachspress Geometry
+      #       href: wachspress-geometry.qmd
+      # - href: research.qmd
+      #   text: "Research"
+      - href: publications.qmd
+        text: Publications
+      - href: ai-math.qmd
+        text: AI Math
+      - text: "Talks"
+        href: talks.qmd
+      # - text: ""
+      #   menu:
+      #     - text: Lecture "Rigidity Theory for Frameworks and Polytopes"
+      #       href: lecture-rigidity.qmd
+      #     - text: Lecture "Polytope Theory"
+      #       href: lecture-polytopes.qmd
+      - text: "Teaching"
+        href: teaching.qmd
+      - href: cv.qmd
+        text: CV
+      - href: blog.qmd
+        text: Blog
+
+format:
+  html:
+    theme: sandstone
+    css: styles.css
+    toc: false
+
+
+
