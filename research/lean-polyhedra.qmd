@@ -1,5 +1,7 @@
 ---
 title: "Polyhedra in Lean"
+aliases:
+  - /lean-polyhedra.html
 ---
 
 <!--<style>
@@ -29,6 +31,6 @@ See also the [Zulip discussion](https://leanprover.zulipchat.com/#narrow/channel
 With [Georg Loho](https://lohomath.github.io/) and [Olivia Röhrig](https://iol.zib.de/team/olivia-roehrig.html) we organized a 2-weeks hands-on workshop [**"Polyhedra in Lean"**](https://mathconf.eu/pil-fub-2026/) at FU Berlin (August 24 -- September 4, 2026).
 We had a well-attended two weeks of hands-on coding for the formalization of polyhedral mathematics. It was a huge success -- we now have many new contributors to mathlib and our polyhedral repository.
 
-<img src="img/Conference/pil_group_photo.jpg" width="600px"/>
+<img src="../img/research/pil_group_photo.jpg" width="600px"/>
 
-<img src="img/Conference/pil_group_photo2.jpg" width="600px"/>
+<img src="../img/research/pil_group_photo2.jpg" width="600px"/>

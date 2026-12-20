@@ -35,10 +35,10 @@ I am a **mathematician**. I am a member of the [Nonlinear Algebra](https://www.m
 
 My research is in discrete geometry, real algebraic geometry, geometric rigidity, semi-definite optimization, spectral graph theory, algebraic combinatorics and low-dimensional topology.
 <!--My main mathematical interest is **Geometry** in its various forms, in particular, discrete, convex and real algebraic geometry, also touching on many aspects of graph theory, topology and representation theory.-->
-Most recently I am studying the **[Wachspress Geometry](wachspress-geometry.qmd)** of convex polytopes.
+Most recently I am studying the **[Wachspress Geometry](research/wachspress-geometry.qmd)** of convex polytopes.
 <!--
 I am principal investigator in the priority program ["Combinatorial Synergies"](https://www.combinatorial-synergies.de/) and my project is *"Wachspress Coordinates - a Bridge between Algebra, Geometry and Combinatorics"*.-->
-I am also leading a [**Lean formalization project**](lean-polyhedra.qmd) about polyhedral geometry and combinatorics.
+I am also leading a [**Lean formalization project**](research/lean-polyhedra.qmd) about polyhedral geometry and combinatorics.
 
 Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/dirichlet-postdoctoral-program) at TU Berlin. Before that, I was a postdoc at the [University of Warwick](https://warwick.ac.uk/fac/sci/maths/) (UK). I got my PhD from [TU Chemnitz](https://www.tu-chemnitz.de/mathematik/) (Germany) in 2021.
 
@@ -97,13 +97,13 @@ Here are links to my mathematical profiles:
 <p style="text-align: center; margin-top:2em">
 <img height="2em"/>
 <img width="2.5%"/>
-<a href="https://www.combinatorial-synergies.de"><img src="img/BWM-farbig-typo-schwarz.svg" width="32%"/></a>
+<a href="https://www.combinatorial-synergies.de"><img src="img/logos/BWM-farbig-typo-schwarz.svg" width="32%"/></a>
 <img width="2.5%"/>
-<a href="https://www.mis.mpg.de/de/"><img src="img/mpi_mis.svg" width="55%"/></a>
+<a href="https://www.mis.mpg.de/de/"><img src="img/logos/mpi_mis.svg" width="55%"/></a>
 </p>
 
 <!--<p style="text-align: right; margin-top:-1em">
-<a href="https://mathplus.de/"><img src="img/Math+Logo_RGB.png" width="30%" style="top:-1em"/></a>
+<a href="https://mathplus.de/"><img src="img/logos/Math+Logo_RGB.png" width="30%" style="top:-1em"/></a>
 <img width="4%"/>
-<a href="https://www.tu.berlin/math"><img src="img/tu_berlin.svg" width="22%"/></a>
+<a href="https://www.tu.berlin/math"><img src="img/logos/tu_berlin.svg" width="22%"/></a>
 </p>-->

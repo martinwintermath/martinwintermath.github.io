@@ -1,11 +1,13 @@
 ---
 title: "Lecture -- Rigidity Theory for Frameworks and Polytopes"
+aliases:
+  - /lecture-rigidity.html
 ---
 
 <!--I will teach a 16 week course on *"Rigidity Theory for Frameworks and Polytopes"* at TU Berlin.
 The course will run from October 15th until February 11th. -->
 
-<img src="img/Teaching/flex.svg" width="270px" style="float:right; margin-top:-1em; margin-bottom:1em"/>
+<img src="../../img/courses/flex.svg" width="270px" style="float:right; margin-top:-1em; margin-bottom:1em"/>
 
 <table>
 <tr valign="top">
@@ -118,6 +120,6 @@ There is a great course on Graph Theory by Don Sheehy available on YouTube that 
 I do not intend to provide lecture notes consistently. 
 The material that was made available online can be found here.
 
-* 0 - Introduction ([notes](teaching/rigidity-theory/0-Introduction.pdf))
-* 1 - Frameworks & Rigidity ([notes](teaching/rigidity-theory/1-Frameworks & Rigidity.pdf))
-* I wrote a [blog post](blog-posts/coning-frameworks/index.html) on radial moves in coned frameworks.
+* 0 - Introduction ([notes](course-notes/0-Introduction.pdf))
+* 1 - Frameworks & Rigidity ([notes](course-notes/1-Frameworks & Rigidity.pdf))
+* I wrote a [blog post](../../blog-posts/coning-frameworks/index.qmd) on radial moves in coned frameworks.

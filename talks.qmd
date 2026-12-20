@@ -1,19 +1,19 @@
 ---
 title: "Talks"
 metadata-files:
-  - talks.yml
+  - _data/talks.yml
 filters:
-  - talks.lua
+  - _filters/talks.lua
 format:
   html:
     css:
-      - academic-list.css
-      - talks.css
+      - assets/css/academic-list.css
+      - assets/css/talks.css
     include-after-body:
       text: |
-        <script src="talks.js" defer></script>
+        <script src="assets/js/talks.js" defer></script>
 resources:
-  - talks.js
+  - assets/js/talks.js
 ---
 
 ::: {#talks-list}

@@ -1,20 +1,20 @@
 ---
 title: "Publications"
 metadata-files:
-  - publications.yml
-  - coauthors.yml
+  - _data/publications.yml
+  - _data/coauthors.yml
 filters:
-  - publications.lua
+  - _filters/publications.lua
 format:
   html:
     css:
-      - academic-list.css
-      - publications.css
+      - assets/css/academic-list.css
+      - assets/css/publications.css
     include-after-body:
       text: |
-        <script src="publications.js" defer></script>
+        <script src="assets/js/publications.js" defer></script>
 resources:
-  - publications.js
+  - assets/js/publications.js
 ---
 
 I always recommend reading the **arXiv version** of my articles.

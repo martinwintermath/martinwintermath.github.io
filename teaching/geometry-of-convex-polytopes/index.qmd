@@ -1,11 +1,13 @@
 ---
 title: "Lecture -- Geometry of Convex Polytopes"
+aliases:
+  - /lecture-geometry-polytopes.html
 ---
 
 <!--I will teach a 16 week course on *"Rigidity Theory for Frameworks and Polytopes"* at TU Berlin.
 The course will run from October 15th until February 11th. -->
 
-<img src="img/Teaching/polytope_flex.svg" width="235px" style="float:right; margin-top:1em; margin-bottom:0.0em; margin-left:1em"/>
+<img src="../../img/courses/polytope_flex.svg" width="235px" style="float:right; margin-top:1em; margin-bottom:0.0em; margin-left:1em"/>
 
 <table>
 <tr valign="top">

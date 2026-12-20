@@ -4,7 +4,8 @@ project:
   resources:
     - "img/**"
     - "pdf/**"
-    - "teaching/**"
+    - "teaching/**/*.pdf"
+    - "teaching/**/*.ggb"
     - "blog-posts/**/*.svg"
     - "blog-posts/**/*.gif"
 
@@ -30,7 +31,7 @@ website:
 format:
   html:
     theme: sandstone
-    css: styles.css
+    css: assets/css/styles.css
     toc: false
     include-in-header:
       text: |

@@ -4,9 +4,9 @@ title: "Teaching"
 
 ### Lectures ###
 
- - **2026**: [Geometry of Convex Polytopes](lecture-geometry-polytopes.qmd) (MPI Leipzig)
- - **2024**: [Rigidity Theory for Frameworks and Polytopes](lecture-rigidity.qmd) (TU Berlin)
- - **2022**: [Polytope Theory](lecture-polytopes.qmd) (Warwick)
+ - **2026**: [Geometry of Convex Polytopes](teaching/geometry-of-convex-polytopes/index.qmd) (MPI Leipzig)
+ - **2024**: [Rigidity Theory for Frameworks and Polytopes](teaching/rigidity-theory/index.qmd) (TU Berlin)
+ - **2022**: [Polytope Theory](teaching/polytope-theory/index.qmd) (Warwick)
  - **2017**: Computer Aided Geometric Design (TU Chemnitz)
  - **2016**: Solid Modeling (TU Chemnitz)
 

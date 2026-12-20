@@ -1,6 +1,8 @@
 ---
 title: "Wachspress Geometry"
 page-layout: article
+aliases:
+  - /wachspress-geometry.html
 ---
 
 <style>
@@ -76,7 +78,7 @@ For now I collected literature that can serves as a starting point for the inter
 - [I. Izmestiev, *"The Colin de Verdière number and graphs of polytopes"*](https://link.springer.com/article/10.1007/s11856-010-0070-5)
 - [M. Winter, *"Rigidity, Tensegrity and Reconstruction of Polytopes under Metric Constraints"*](https://academic.oup.com/imrn/article/2024/9/7721/7480215)
 - [R. Connelly, S. J. Gortler, L. Theran, M. Winter, *"The Stress-Flex Conjecturets"*](https://arxiv.org/abs/2404.15590)
-- [R. Connelly, S. J. Gortler, L. Theran, M. Winter, *"Energies on Coned Convex Polytopes"*](pdf/publications/energies_on_coned_polytopes.pdf)
+- [R. Connelly, S. J. Gortler, L. Theran, M. Winter, *"Energies on Coned Convex Polytopes"*](../pdf/publications/energies_on_coned_polytopes.pdf)
 
 **Adjoint polynomials and hypersurfaces**
 
