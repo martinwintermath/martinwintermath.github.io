@@ -6,15 +6,30 @@
 li {
   margin: 5px 0;
 }
+
+.homepage-portrait {
+  float: right;
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  margin-left: 15px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 767.98px) {
+  .homepage-portrait {
+    float: none;
+    display: block;
+    margin: 0 auto;
+  }
+}
 </style>
 
 <span style="font-size:16pt;">**Martin Winter**, PhD</span>
 <br>
-<!--<martin.winter@tu-berlin.de>-->
-<!--<winter@math.tu-berlin.de>-->
 <martin.winter@mis.mpg.de>
 
-<img src="img/me.jpg" width="250px" style="margin-left:15px;margin-bottom:15px;float:right"/>
+<img src="img/me.jpg" class="homepage-portrait" alt="Portrait of Martin Winter"/>
 
 I am a **mathematician**. I am a member of the [Nonlinear Algebra](https://www.mis.mpg.de/de/nonlinear-algebra) group at the **Max-Planck-Institute for Mathematics in the Sciences** in Leipzig and principal investigator in the priority program **[Combinatorial Synergies](https://www.combinatorial-synergies.de/)**.
 
