@@ -1,0 +1,127 @@
+# Each distinct title appears once. Add its presentations below it.
+# Use a quoted YYYY-MM-DD date, or just YYYY when the exact date is unknown.
+# event and institution support Markdown, including links on event names.
+# slides, video, and additional links (label/url) are optional.
+# Tags generate the topic filters, using the same vocabulary as publications.yml.
+talks:
+  - title: 'Being non-afraid of non-convexity -- A minimalist framework for geometric PL complexes'
+    tags: [Polytopes, Topology]
+    presentations:
+      - date: '2026'
+        event: 'Workshop [Discrete Geometric Structures 2026](https://www.geometrie.tuwien.ac.at/ig/events/dgs2026/)'
+        institution: 'TU Wien'
+        slides: 'pdf/slides/2026_vienna.pdf'
+
+  - title: 'Polytope Rigidity -- Generic, Concrete and Universal'
+    tags: [Polytopes, Rigidity Theory]
+    presentations:
+      - date: '2026'
+        event: 'ICMS Workshop [Rigid Structures in Algebraic Combinatorics and Algebraic Statistics](https://icms.ac.uk/activities/workshop/rigid_structures_in_algebraic_combinatorics_algebraic_statistics)'
+        institution: 'Edinburgh'
+        slides: 'pdf/slides/2026_edinburgh.pdf'
+      - date: '2026-02-25'
+        event: 'Applied Algebra Seminar'
+        institution: 'TU Braunschweig'
+        slides: 'pdf/slides/2026_braunschweig.pdf'
+
+  - title: 'Adjoint degrees and scissors congruence for polytopes'
+    tags: [Polytopes, Algebraic Geometry, Convex Geometry, Wachspress Geometry]
+    presentations:
+      - date: '2026-04-14'
+        event: 'Algebra Colloquium'
+        institution: 'Charles University Prague'
+        slides: 'pdf/slides/2026_prague.pdf'
+      - date: '2026-02-10'
+        event: 'Oberseminar Kombinatorik'
+        institution: 'Ruhr-University Bochum'
+        slides: 'pdf/slides/2026_bochum.pdf'
+      - date: '2025-07-01'
+        event: 'Seminar'
+        institution: 'Goethe University Frankfurt'
+        slides: 'pdf/slides/2025_frankfurt.pdf'
+      - date: '2025-06-10'
+        event: 'Seminar'
+        institution: 'University of Kassel'
+        slides: 'pdf/slides/2025_kassel.pdf'
+      - date: '2025-05-14'
+        event: 'Seminar at the [Groups of Discrete Mathematics and Algebra](https://tu-freiberg.de/fakultaet1/institute/institut-fuer-diskrete-mathematik-und-algebra)'
+        institution: 'Freiberg'
+        slides: 'pdf/slides/2025_freiberg.pdf'
+      - date: '2025-04-25'
+        event: '[Nonlinear Algebra Seminar](https://www.mis.mpg.de/events/series/seminar-on-nonlinear-algebra)'
+        institution: 'MPI Leipzig'
+        slides: 'pdf/slides/2025_04_Leipzig.pdf'
+
+  - title: 'Two-level polytopes and the conjectures of Mahler and Kalai'
+    tags: [Polytopes, Convex Geometry]
+    presentations:
+      - date: '2025-11-14'
+        event: '[42nd Colloquium on Combinatorics](https://www.kolkom.de/)'
+        institution: 'Bielefeld'
+        slides: 'pdf/slides/2025_kolkom.pdf'
+
+  - title: 'Progress on the stress-flex conjecture for coned polytope frameworks'
+    tags: [Polytopes, Rigidity Theory, Convex Geometry, Wachspress Geometry]
+    presentations:
+      - date: '2025-03-14'
+        event: 'Seminar during the special semester on [Geometry of Materials, Packings and Rigid Frameworks](https://icerm.brown.edu/program/semester_program/sp-s25)'
+        institution: 'ICERM'
+        slides: 'pdf/slides/2025_ICERM.pdf'
+
+  - title: 'The structure of 2-level polytopes'
+    tags: [Polytopes, Convex Geometry]
+    presentations:
+      - date: '2025-01-22'
+        event: 'Seminar at the group "Algorithmic Mathematics"'
+        institution: 'BTU Cottbus-Senftenberg'
+        slides: 'pdf/slides/2025_cottbus.pdf'
+
+  - title: 'Rigidity and Reconstruction of Convex Polytopes -- an Application of Wachspress Geometry'
+    tags: [Polytopes, Rigidity Theory, Wachspress Geometry]
+    presentations:
+      - date: '2025-01-08'
+        event: 'Geometry Seminar'
+        institution: 'TU Vienna'
+        slides: 'pdf/slides/2025_vienna.pdf'
+      - date: '2024'
+        event: '[MATH+ Spotlight Talk](https://mathplus.de/research-2/spotlight/)'
+        slides: 'pdf/slides/2024_berlin_spotlight.pdf'
+
+  - title: 'The Stress-Flex Conjecture -- A riddle of rigidity in coned polytopes'
+    tags: [Polytopes, Rigidity Theory, Convex Geometry, Wachspress Geometry]
+    presentations:
+      - date: '2024'
+        event: 'Kick-Off Workshop of the SPP 2458 "Combinatorial Synergies"'
+        slides: 'pdf/slides/2024_kick_off_Osnabrueck.pdf'
+
+  - title: 'Wachspress Coordinates - a bridge between algebra, geometry and combinatorics'
+    tags: [Polytopes, Algebraic Geometry, Wachspress Geometry]
+    presentations:
+      - date: '2024'
+        event: 'Combinatorial Coworkspace'
+        institution: 'Kleinwalsertal'
+        slides: 'pdf/slides/2024_cocow.pdf'
+
+  - title: 'Rigidity of Polyhedral Spheres beyond Triangulations'
+    tags: [Polytopes, Rigidity Theory, Topology]
+    presentations:
+      - date: '2024'
+        event: 'Landscapes of Rigidity Workshop during the RICAM Special Semester on Rigidity and Flexibility'
+        institution: 'Linz'
+        slides: 'pdf/slides/2024_landscapes_of_rigidity_Linz.pdf'
+
+  - title: 'Wachspress Objects and the Reconstruction of Convex Polytopes from Partial Data'
+    tags: [Polytopes, Wachspress Geometry, Algebraic Geometry]
+    presentations:
+      - date: '2024'
+        event: 'Seminar'
+        institution: 'KTH Stockholm'
+        slides: 'pdf/slides/2024_kth.pdf'
+
+  - title: "Kalai's 3^d^ Conjecture for Coordinate Symmetric Polytopes"
+    tags: [Polytopes, Convex Geometry, Symmetry]
+    presentations:
+      - date: '2024'
+        event: 'Workshop on Geometric and Algebraic Combinatorics'
+        institution: 'Santander'
+        slides: 'pdf/slides/2024_gac_santander.pdf'

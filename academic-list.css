@@ -1,0 +1,147 @@
+/* Shared presentation for the publication and talk lists. */
+#publications-list,
+#theses-list,
+#talks-list {
+    margin-bottom: 2rem;
+}
+
+#publication-filters,
+#talk-filters {
+    padding: 0 0 1rem;
+}
+
+#publications-list [hidden],
+#talks-list [hidden] {
+    display: none !important;
+}
+
+.publication-search-row,
+.talk-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem 1rem;
+    margin-bottom: .75rem;
+}
+
+#publication-search,
+#talk-search {
+    flex: 1 1 16rem;
+    min-width: 0;
+    max-width: 100%;
+    font-size: .95rem;
+}
+
+.publication-topics,
+.talk-topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+}
+
+.publication-topic,
+.talk-topic,
+.talk-view-button {
+    border: 1px solid #d2d2ce;
+    border-radius: .2rem;
+    padding: .2em .6em;
+    background: transparent;
+    color: #555;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+.publication-topic:hover,
+.talk-topic:hover,
+.talk-view-button:hover {
+    border-color: #537c24;
+    color: #42651e;
+}
+
+.publication-topic[aria-pressed="true"],
+.talk-topic[aria-pressed="true"],
+.talk-view-button[aria-pressed="true"] {
+    background: #e8f1db;
+    border-color: #82a354;
+    color: #39591b;
+}
+
+.publication-topic:focus-visible,
+.talk-topic:focus-visible,
+.talk-view-button:focus-visible,
+#publications-list a:focus-visible,
+#theses-list a:focus-visible,
+#talks-list a:focus-visible {
+    outline: 2px solid #537c24;
+    outline-offset: 3px;
+}
+
+#publication-results,
+#talk-results {
+    margin: .65rem 0 0;
+    font-size: .85rem;
+    color: #555;
+}
+
+.publication-entry,
+.talk-entry {
+    border-top: 1px solid #dededb;
+    padding: .9rem 0;
+    overflow-wrap: anywhere;
+}
+
+.publication-entry p,
+.talk-entry p {
+    margin: 0;
+}
+
+.publication-title,
+.talk-title {
+    line-height: 1.4;
+}
+
+.publication-links p,
+.talk-links p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem .5rem;
+    margin-top: .3rem;
+    font-size: .87em;
+}
+
+/* Keep each separator with the following link when the row wraps. */
+.publication-link-item,
+.talk-link-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .5rem;
+    max-width: 100%;
+}
+
+.publication-link-separator,
+.talk-link-separator {
+    color: #777;
+    font-size: .75em;
+    flex-shrink: 0;
+}
+
+main.content #publications-list a,
+main.content #theses-list a,
+main.content #coauthors-list a,
+main.content #talks-list a {
+    color: #507923;
+}
+
+@media (max-width: 480px) {
+    .publication-search-row,
+    .talk-search-row {
+        align-items: flex-start;
+    }
+
+    #publication-search,
+    #talk-search {
+        flex-basis: 100%;
+    }
+}

@@ -1,0 +1,61 @@
+/* Talk-specific layout; shared styles are in academic-list.css. */
+.talk-view-switch {
+    display: inline-flex;
+    align-items: stretch;
+    flex-shrink: 0;
+}
+
+.talk-view-button {
+    padding: .35em .75em;
+    white-space: nowrap;
+}
+
+.talk-view-button:first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.talk-view-button:last-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    margin-left: -1px;
+}
+
+.talk-view-button[aria-pressed="true"],
+.talk-view-button:focus-visible,
+.talk-view-button:hover {
+    position: relative;
+    z-index: 1;
+}
+
+h2.talk-year-heading {
+    font-size: 1.2rem;
+    margin: 1.25rem 0 .45rem;
+    padding: 0;
+    border-bottom: 0;
+}
+
+.talk-year:first-child h2.talk-year-heading {
+    margin-top: 0;
+}
+
+.talk-presentation {
+    margin-top: .25rem;
+}
+
+.talk-presentation:not([hidden]) ~ .talk-presentation:not([hidden]) {
+    margin-top: .55rem;
+    padding-top: .55rem;
+    border-top: 1px dotted #e2e2df;
+}
+
+.talk-venue {
+    font-size: .92em;
+    color: #444;
+}
+
+.talk-date {
+    margin-top: .12em;
+    font-size: .85em;
+    color: #555;
+}

@@ -7,7 +7,9 @@ filters:
   - publications.lua
 format:
   html:
-    css: publications.css
+    css:
+      - academic-list.css
+      - publications.css
     include-after-body:
       text: |
         <script src="publications.js" defer></script>
