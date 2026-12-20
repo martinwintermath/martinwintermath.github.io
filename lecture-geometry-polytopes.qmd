@@ -39,7 +39,7 @@ Much of the appeal of polytope theory comes from the fact that a convex polytope
 This lecture will focus on the geometric aspects of this interaction, to which there are two approaches:
 
 <style>
-li {
+main.content li {
   margin: 10px 0;
 }
 </style>

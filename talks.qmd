@@ -3,7 +3,7 @@ title: "Talks"
 ---
 
 <style>
-li {
+main.content li {
   margin: 10px 0;
 }
 </style>

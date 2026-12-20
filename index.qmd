@@ -3,7 +3,7 @@
 ---
 
 <style>
-li {
+main.content li {
   margin: 5px 0;
 }
 
