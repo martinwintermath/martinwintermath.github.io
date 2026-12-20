@@ -1,0 +1,30 @@
+# Website URLs keyed by the exact names used in publications.yml.
+# Use null (or omit the name) when no website is known.
+coauthors:
+  'Matthias Adrian-Himmelmann': 'https://matthiashimmelmann.github.io/'
+  'Gennadiy Averkov': 'https://www.b-tu.de/fg-algorithmische-mathematik/team/professor'
+  'Tom Baumbach': null
+  'Florestan Brunck': 'https://florestan.xyz/'
+  'Robert Connelly': 'https://math.cornell.edu/robert-connelly'
+  'Ansgar Freyer': 'https://ansgarfreyer.github.io/'
+  'Agelos Georgakopoulos': 'https://homepages.warwick.ac.uk/~maslar/'
+  'Steven J. Gortler': 'https://www.eecs.harvard.edu/~sjg/'
+  'Moritz Grillo': 'https://moritzgrillo.gitlab.io/'
+  'Frank Göring': 'https://www.tu-chemnitz.de/mathematik/discrete/goering/'
+  'Alexander Heaton': 'https://sites.google.com/view/alexander-heaton/home'
+  'Christoph Hertrich': 'https://christophhertrich.gitlab.io/'
+  'Thomas Jahn': 'https://sites.google.com/view/tjah/'
+  'George Kontogeorgiou': 'https://sites.google.com/view/george-kontogeorgiou/home'
+  'Anna M. Limbach': 'https://www.math2.rwth-aachen.de/limbach'
+  'Georg Loho': 'https://lohomath.github.io/'
+  'Eleni Pachyli': 'https://www.vsmath.at/?people=pachyli-eleni'
+  'Roman Prosanov': 'https://sites.google.com/view/rprosanov'
+  'Kilian Rueß': null
+  'Raman Sanyal': 'https://www.math.uni-frankfurt.de/~sanyal/'
+  'Bernd Schulze': 'https://www.lancaster.ac.uk/maths/people/bernd-schulze'
+  'Jack Stade': null
+  'Moritz Stargalla': null
+  'Matthew Sun': null
+  'Louis Theran': 'https://theran.lt/'
+  'Julian Weigert': 'https://julian-weigert.science/'
+  'Zhen Zhang': 'https://ymsc.tsinghua.edu.cn/en/info/1035/3072.htm'

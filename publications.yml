@@ -1,0 +1,218 @@
+# Edit this list in display order. Tags are used to generate topic filters.
+# arxiv is the identifier (including a version suffix if needed).
+# journal is optional; omit it for unpublished articles.
+# links, note, and award are optional. Titles and notes support Markdown and LaTeX.
+publications:
+  - title: 'Rational barycentric coordinates and low degree adjoints'
+    coauthors:
+      - 'Tom Baumbach'
+    arxiv: '2611.02110'
+    tags: [Polytopes, Algebraic Geometry, Wachspress Geometry]
+
+  - title: 'An algebraic proof of 1-extension'
+    coauthors:
+      - 'Alexander Heaton'
+    arxiv: '2610.31212'
+    tags: [Rigidity Theory, Graph Theory]
+
+  - title: 'A relation between Mahler volume and flag number for convex polytopes'
+    arxiv: '2610.09990'
+    tags: [Polytopes, Convex Geometry]
+
+  - title: 'A short polyhedral proof of the infinitesimal Stoker conjecture'
+    arxiv: '2609.14645'
+    links:
+      - label: 'Alternative version (PDF)'
+        url: 'pdf/publications/Fast_Track_to_Infinitesimal_Stoker_Alexandrov_version.pdf'
+    tags: [Polytopes, Rigidity Theory]
+
+  - title: 'Shallower ReLU Network Representations via Exact Linear Algebra'
+    coauthors:
+      - 'Kilian Rueß'
+      - 'Gennadiy Averkov'
+      - 'Florestan Brunck'
+      - 'Moritz Grillo'
+      - 'Christoph Hertrich'
+      - 'Georg Loho'
+      - 'Jack Stade'
+      - 'Moritz Stargalla'
+      - 'Matthew Sun'
+    arxiv: '2607.21651'
+    tags: [Neural Networks, Polytopes]
+
+  - title: 'Second-order Rigidity Theory of coned polytope frameworks and the stress-flex conjecture from a vector-valued Schläfli formula'
+    coauthors:
+      - 'Eleni Pachyli'
+      - 'Roman Prosanov'
+    arxiv: '2607.14878'
+    tags: [Polytopes, Rigidity Theory, Convex Geometry, Wachspress Geometry]
+
+  - title: 'Deformations and second-order Rigidity Theory of polytopes'
+    coauthors:
+      - 'Matthias Adrian-Himmelmann'
+      - 'Zhen Zhang'
+    arxiv: '2607.09252'
+    tags: [Polytopes, Rigidity Theory, Algebraic Geometry]
+
+  - title: 'The canonical form, scissors congruence and adjoint degrees of polytopes'
+    coauthors:
+      - 'Tom Baumbach'
+      - 'Ansgar Freyer'
+      - 'Julian Weigert'
+    arxiv: '2508.04275'
+    links:
+      - label: 'Talk slides'
+        url: 'pdf/slides/2026_prague.pdf'
+    tags: [Polytopes, Algebraic Geometry, Convex Geometry, Wachspress Geometry]
+
+  - title: 'Rigidity Theory of polytopes with edge length and coplanarity constraints'
+    coauthors:
+      - 'Matthias Adrian-Himmelmann'
+      - 'Bernd Schulze'
+    journal: 'International Mathematics Research Notices (2026)'
+    arxiv: '2505.00874'
+    links:
+      - label: 'Journal'
+        url: 'https://academic.oup.com/imrn/article-abstract/doi/10.1093/imrn/rnag055/8633018?utm_source=authortollfreelink&utm_campaign=imrn&utm_medium=email'
+    tags: [Polytopes, Rigidity Theory]
+
+  - title: 'When do graph covers preserve the clique dynamics of infinite graphs?'
+    coauthors:
+      - 'Anna M. Limbach'
+    journal: 'Matemática Contemporânea (2025)'
+    arxiv: '2503.22893'
+    links:
+      - label: 'Journal'
+        url: 'https://link.springer.com/article/10.1007/s44425-025-00021-8'
+    tags: [Graph Theory]
+
+  - title: 'On 2-complexes embeddable in 4-space, and the excluded minors of their underlying graphs'
+    coauthors:
+      - 'Agelos Georgakopoulos'
+    arxiv: '2408.12681'
+    tags: [Graph Theory, Topology]
+
+  - title: 'Energies on coned convex polytopes'
+    coauthors:
+      - 'Robert Connelly'
+      - 'Steven J. Gortler'
+      - 'Louis Theran'
+    links:
+      - label: 'Preprint'
+        url: 'pdf/publications/energies_on_coned_polytopes.pdf'
+    tags: [Polytopes, Rigidity Theory, Wachspress Geometry]
+
+  - title: 'The stress-flex conjecture'
+    coauthors:
+      - 'Robert Connelly'
+      - 'Steven J. Gortler'
+      - 'Louis Theran'
+    arxiv: '2404.15590'
+    links:
+      - label: 'Talk slides'
+        url: 'pdf/slides/2024_kick_off_Osnabrueck.pdf'
+    tags: [Polytopes, Rigidity Theory]
+
+  - title: 'Kalai''s $3^d$ conjecture for unconditional and locally anti-blocking polytopes'
+    coauthors:
+      - 'Raman Sanyal'
+    journal: 'Proceedings of the AMS (2025)'
+    arxiv: '2308.02909'
+    links:
+      - label: 'Journal'
+        url: 'https://www.ams.org/journals/proc/2025-153-01/S0002-9939-2024-16909-4'
+    tags: [Polytopes, Convex Geometry]
+
+  - title: 'The clique graphs of the hexagonal lattice - an explicit construction and a short proof of divergence'
+    journal: 'Discrete Mathematics (2024)'
+    arxiv: '2307.11238'
+    links:
+      - label: 'Open access'
+        url: 'https://www.sciencedirect.com/science/article/pii/S0012365X24000438'
+    tags: [Graph Theory]
+
+  - title: 'Characterizing Clique Convergence for Locally Cyclic Graphs of Minimum Degree $d\ge 6$'
+    coauthors:
+      - 'Anna M. Limbach'
+    journal: 'Discrete Mathematics (2024)'
+    arxiv: '2305.00503'
+    links:
+      - label: 'Open access'
+        url: 'https://www.sciencedirect.com/science/article/pii/S0012365X24002759'
+    tags: [Graph Theory]
+
+  - title: 'Rigidity Theory, Tensegrity and Reconstruction of Polytopes under Metric Constraints'
+    journal: 'International Mathematics Research Notices (2023)'
+    award: '★ This paper won the **FSEM Post-Doctoral Research Prize 2024** from the University of Warwick'
+    arxiv: '2302.14194'
+    links:
+      - label: 'Open access'
+        url: 'https://doi.org/10.1093/imrn/rnad298'
+    tags: [Polytopes, Rigidity Theory, Wachspress Geometry]
+
+  - title: '(Random) Trees of Intermediate Volume Growth'
+    coauthors:
+      - 'George Kontogeorgiou'
+    journal: 'Random Structures & Algorithms (2025)'
+    note: '*Extended abstract published at Eurocomb (2023)*'
+    arxiv: '2212.01883'
+    links:
+      - label: 'Open access'
+        url: 'https://onlinelibrary.wiley.com/doi/10.1002/rsa.70035'
+      - label: 'Extended abstract'
+        url: 'https://journals.muni.cz/eurocomb/article/view/35625'
+    tags: [Graph Theory]
+
+  - title: 'Capturing Polytopal Symmetries by Coloring the Edge-Graph'
+    journal: 'Discrete & Computational Geometry (2023)'
+    arxiv: '2108.13483'
+    links:
+      - label: 'Open access'
+        url: 'https://link.springer.com/article/10.1007/s00454-023-00560-7#citeas'
+    tags: [Polytopes, Graph Theory, Symmetry]
+
+  - title: 'Eigenpolytopes, Spectral Polytopes and Edge-Transitivity'
+    arxiv: '2009.02179'
+    tags: [Polytopes, Graph Theory, Symmetry]
+
+  - title: 'The Edge-Transitive Polytopes that are not Vertex-Transitive'
+    coauthors:
+      - 'Frank Göring'
+    journal: 'Ars Mathematica Contemporanea (2022)'
+    arxiv: '2005.14285'
+    links:
+      - label: 'Journal'
+        url: 'https://amc-journal.eu/index.php/amc/article/view/2712'
+    tags: [Polytopes, Symmetry]
+
+  - title: 'Symmetric and Spectral Realizations of Highly Symmetric Graphs'
+    arxiv: '2009.01568'
+    tags: [Graph Theory, Symmetry]
+
+  - title: 'Classification of Vertex-Transitive Zonotopes'
+    journal: 'Discrete & Computational Geometry (2021)'
+    arxiv: '1912.10469'
+    links:
+      - label: 'PDF'
+        url: 'https://rdcu.be/cklMf'
+      - label: 'Open access'
+        url: 'https://link.springer.com/article/10.1007%2Fs00454-021-00303-6'
+    tags: [Polytopes, Symmetry]
+
+  - title: 'Geometry and Topology of Symmetric Point Arrangements'
+    journal: 'Linear Algebra and its Applications (2021)'
+    arxiv: '1907.11120'
+    links:
+      - label: 'Journal'
+        url: 'https://doi.org/10.1016/j.laa.2020.11.017'
+    tags: [Symmetry, Graph Theory]
+
+  - title: 'Vertex-Facet Assignments for Polytopes'
+    coauthors:
+      - 'Thomas Jahn'
+    journal: 'Contributions to Algebra and Geometry (2020)'
+    arxiv: '1812.08640v3'
+    links:
+      - label: 'Open access'
+        url: 'https://link.springer.com/article/10.1007%2Fs13366-020-00504-9'
+    tags: [Polytopes]

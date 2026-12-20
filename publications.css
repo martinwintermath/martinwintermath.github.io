@@ -1,0 +1,155 @@
+/* A compact, responsive publication list, scoped to this page. */
+#publications-list,
+#theses-list {
+    margin-bottom: 2rem;
+}
+
+#publication-filters {
+    padding: 0 0 1rem;
+}
+
+#publications-list [hidden] {
+    display: none !important;
+}
+
+.publication-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem 1rem;
+    margin-bottom: .75rem;
+}
+
+#publication-search {
+    flex: 1 1 16rem;
+    min-width: 0;
+    max-width: 100%;
+    font-size: .95rem;
+}
+
+.publication-topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+}
+
+.publication-topic {
+    border: 1px solid #d2d2ce;
+    border-radius: .2rem;
+    padding: .2em .6em;
+    background: transparent;
+    color: #555;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+.publication-topic:hover {
+    border-color: #537c24;
+    color: #42651e;
+}
+
+.publication-topic[aria-pressed="true"] {
+    background: #e8f1db;
+    border-color: #82a354;
+    color: #39591b;
+}
+
+.publication-topic:focus-visible,
+#publications-list a:focus-visible,
+#theses-list a:focus-visible {
+    outline: 2px solid #537c24;
+    outline-offset: 3px;
+}
+
+#publication-results {
+    margin: .65rem 0 0;
+    font-size: .85rem;
+    color: #555;
+}
+
+.publication-entry {
+    border-top: 1px solid #dededb;
+    padding: .9rem 0;
+    overflow-wrap: anywhere;
+}
+
+.publication-entry p {
+    margin: 0;
+}
+
+.publication-title {
+    line-height: 1.4;
+}
+
+.publication-authors,
+.publication-journal,
+.publication-note,
+.publication-award {
+    font-size: .92em;
+    margin-top: .2em;
+}
+
+.publication-authors,
+.publication-note {
+    color: #555;
+}
+
+.publication-journal {
+    color: #444;
+}
+
+.publication-award {
+    border-left: 3px solid #88b844;
+    padding-left: .55rem;
+    margin-top: .4rem;
+}
+
+.publication-links p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem .5rem;
+    margin-top: .3rem;
+    font-size: .87em;
+}
+
+/* Keep each separator with the following link when the row wraps. */
+.publication-link-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .5rem;
+    max-width: 100%;
+}
+
+.publication-link-separator {
+    color: #777;
+    font-size: .75em;
+    flex-shrink: 0;
+}
+
+main.content #publications-list a,
+main.content #theses-list a,
+main.content #coauthors-list a {
+    color: #507923;
+}
+
+#coauthors-list ul {
+    columns: 13rem;
+    column-gap: 2rem;
+}
+
+#coauthors-list li {
+    break-inside: avoid;
+    margin-bottom: .25rem;
+}
+
+@media (max-width: 480px) {
+    .publication-search-row {
+        align-items: flex-start;
+    }
+
+    #publication-search {
+        flex-basis: 100%;
+    }
+}
