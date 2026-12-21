@@ -1,0 +1,400 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projective Duality</title><style>
+:root{color-scheme:light;--ink:#222831;--muted:#8b929b;--accent:#1560ac;--cycle:#ff8200;--plus:#e60018;--minus:#0057ff}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;border-bottom:1px solid #e9eaec}select,button{font:inherit;background:white;border:1px solid #d7dce2;border-radius:5px;padding:7px 11px;color:var(--ink);cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),select:hover{background:#f4f6f8}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--accent)}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.drop-buttons{display:flex;gap:4px;flex-wrap:wrap}main{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}.pane{position:relative;min-width:0;min-height:0}.pane+.pane{border-left:1px solid #e0e3e6}.degree{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;padding:3px 5px;line-height:1.2}.status{position:absolute;bottom:18px;left:22px;color:#555d67;font-size:13px;pointer-events:none;z-index:1;background:#ffffffdd;padding:3px 5px;border-radius:3px}.legend{position:absolute;bottom:18px;right:22px;font-size:12px;pointer-events:none;color:#777;background:#ffffffdd;padding:3px 5px}main[data-mode="primal"],main[data-mode="dual"]{grid-template-columns:1fr}main[data-mode="primal"] #dualPane,main[data-mode="dual"] #primalPane{position:absolute;inset:0;visibility:hidden;pointer-events:none}main[data-mode="dual"] #dualPane{border-left:0}.close-view{position:absolute;top:17px;right:18px;z-index:2;border:0;background:#ffffffdd;color:#737a83;font-size:24px;line-height:1;padding:3px 8px}.close-view:hover{color:var(--ink);background:#f0f2f4}main:not([data-mode="both"]) .close-view{display:none}.status:empty,.legend:empty{display:none}[hidden]{display:none!important}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab} @media(max-width:660px){header{padding:8px;gap:6px;flex-wrap:wrap}button,select{padding:5px;font-size:12px}.status{left:8px}.degree{font-size:12px}.legend{right:8px}.actions{gap:4px}} </style></head><body>
+<header><div class="actions"><select id="preset" aria-label="Configuration"><option value="3">Triangle</option><option value="4">Quadrilateral</option><option value="5" selected>Pentagon</option><option value="6">Hexagon</option><option value="7">Heptagon</option><option value="8">Octagon</option><option value="prism">Triangular Prism</option><option value="banana">Double Banana</option></select><button id="allPoints" title="Activate all intersection points">All points</button><span id="dropButtons" class="drop-buttons"><button id="drop3" title="Cycle through configurations with degree drop 3">Drop 3</button><button id="drop4" title="Cycle through configurations with degree drop 4">Drop 4</button><button id="drop5" title="Cycle through configurations with degree drop 5">Drop 5</button><button id="drop6" title="Cycle through configurations with degree drop 6">Drop 6</button></span><button id="reset" title="Restore the original geometry without changing the point selection">Reset</button><span class="degree" id="degree"></span></div><div class="actions"><button id="curveToggle" aria-pressed="false" title="Show or hide the algebraic curve">Show curve</button><button id="showBoth" aria-pressed="false">Show graph</button><button id="full" title="Fullscreen" aria-label="Fullscreen">⛶</button></div></header>
+<main data-mode="primal"><section class="pane" id="primalPane"><canvas id="primal" tabindex="0" aria-label="Line arrangement; click intersections to remove or restore them; drag lines to move them; drag background to pan both views; Shift-drag anywhere to pan both views; wheel zooms both views"></canvas></section><section class="pane" id="dualPane" inert><canvas id="dual" tabindex="0" aria-label="Dual graph; click edges or select two vertices; drag vertices or background; Shift-drag anywhere to pan both views; wheel zooms both views"></canvas></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), P=$('primal'), D=$('dual');
+const EPS=1e-9, TAU=2*Math.PI; let showCurve=false, preferPatternCurve=false, vertices=[], edges=[], deleted=new Set(), pattern=[], pole=[0,0], selected=-1, drag=null, hover=null, hoverLine=-1, model=null, pending=false, primalView={cx:0,cy:0,s:1}, dualView={cx:0,cy:0,s:1}, curveFrame={cx:0,cy:0,s:1};
+const key=(i,j)=>i<j?`${i}:${j}`:`${j}:${i}`; const hypot=Math.hypot; const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function nullspace(A,n,tol=EPS){
+ const B=A.map(row=>{const m=Math.max(...row.map(Math.abs));return m?row.map(x=>x/m):row.slice()}); let r=0;const piv=[];
+ for(let c=0;c<n&&r<B.length;c++){let t=r;for(let i=r+1;i<B.length;i++)if(Math.abs(B[i][c])>Math.abs(B[t][c]))t=i;if(Math.abs(B[t][c])<tol)continue;[B[r],B[t]]=[B[t],B[r]];const a=B[r][c];for(let j=c;j<n;j++)B[r][j]/=a;for(let i=0;i<B.length;i++)if(i!==r){const q=B[i][c];if(q!==0){for(let j=c;j<n;j++)B[i][j]-=q*B[r][j]}}piv.push(c);r++}
+ const free=Array.from({length:n},(_,i)=>i).filter(i=>!piv.includes(i));return free.map(c=>{let v=Array(n).fill(0);v[c]=1;piv.forEach((p,i)=>v[p]=-B[i][c]);const norm=hypot(...v);return v.map(x=>x/norm)});
+}
+function combine(B){if(!B.length)return null;let v=B[0].map((_,j)=>B.reduce((s,b,i)=>s+b[j]*Math.cos((i+1)*1.618),0));let n=hypot(...v);if(n<1e-12)return B[0];return v.map(x=>x/n)}
+function pairPoints(){return edges.map(e=>{const a=vertices[e.i],b=vertices[e.j],x=a[0]-pole[0],y=a[1]-pole[1],u=b[0]-pole[0],v=b[1]-pole[1];let h=[v-y,x-u,x*v-y*u],n=hypot(...h);return {...e,h:n?h.map(t=>t/n):h}})}
+function fit(points,min=0.2){if(!points.length)return {cx:0,cy:0,s:1};let x=points.map(p=>p[0]),y=points.map(p=>p[1]),a=Math.min(...x),b=Math.max(...x),c=Math.min(...y),d=Math.max(...y);return {cx:(a+b)/2,cy:(c+d)/2,s:Math.max((b-a)/2,(d-c)/2,min)*1.26}}
+function finitePoint(p){return Math.abs(p.h[2])>1e-10?[p.h[0]/p.h[2],p.h[1]/p.h[2]]:null}
+function centeredFit(points,min=.8){let r=Math.max(min,...points.filter(Boolean).map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]))));return {cx:0,cy:0,s:1.26*r}}
+function resetViews(){primalView=centeredFit(pairPoints().map(finitePoint));dualView=centeredFit(vertices);}
+function regular(n,r=1){return Array.from({length:n},(_,i)=>{let a=TAU*i/n+Math.PI/2;return [r*Math.cos(a),r*Math.sin(a)].map(x=>Math.abs(x)<1e-14?0:x)})}
+let originalVertices=[],originalPole=[],dropCache=new Map();
+function load(){preferPatternCurve=false;let k=$('preset').value;vertices=[];pattern=[];pole=[0,0];if(k==='prism'){const outer=regular(3);vertices=outer.concat(outer.map(p=>p.map(v=>v*.5)));for(let i=0;i<3;i++)pattern.push(key(i,(i+1)%3),key(i+3,(i+1)%3+3),key(i,i+3));}else if(k==='banana'){
+ // Two copies of K5 minus the edge between shared vertices 0 and 1.
+ // Reflection symmetry about both coordinate axes, with no collinear triples.
+ vertices=[[0,1.3],[0,-1.3],[-1.5,0],[-.9,.72],[-.9,-.72],[1.5,0],[.9,.72],[.9,-.72]];
+ for(const group of [[0,1,2,3,4],[0,1,5,6,7]])for(let a=0;a<group.length;a++)for(let b=a+1;b<group.length;b++)if(a!==0||b!==1)pattern.push(key(group[a],group[b]));
+ }else{let n=Number(k);vertices=regular(n);for(let i=0;i<n;i++)pattern.push(key(i,(i+1)%n));}edges=[];for(let i=0;i<vertices.length;i++)for(let j=i+1;j<vertices.length;j++)edges.push({i,j,k:key(i,j)});deleted=new Set(k==='prism'||k==='banana'?pattern:[]);selected=-1;hover=null;hoverLine=-1;originalVertices=vertices.map(v=>v.slice());originalPole=pole.slice();dropCache.clear();resetViews();update();}
+function monomials(d){let m=[];for(let a=d;a>=0;a--)for(let b=d-a;b>=0;b--)m.push([a,b,d-a-b]);return m}
+// Find a cover by at most d real projective lines. Any line covering two
+// distinct points is determined by them; singleton lines complete the search.
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function bits(x){let n=0;while(x){x&=x-1;n++}return n}
+function lineCover(hs,d){
+ const n=hs.length,full=(1<<n)-1,tol=2e-9,arr=new Map(),all=new Map();
+ function add(l,original=false){let norm=hypot(...l);if(norm<1e-12)return; l=l.map(v=>v/norm);let mask=0;hs.forEach((p,i)=>{if(Math.abs(l[0]*p[0]+l[1]*p[1]+l[2]*p[2])<=tol)mask|=1<<i});if(!mask)return;let obj={l,mask};if(original&&!arr.has(mask))arr.set(mask,obj);if(!all.has(mask))all.set(mask,obj)}
+ for(let v of vertices){let a=v[0]-pole[0],b=v[1]-pole[1];add([a*curveFrame.s,b*curveFrame.s,a*curveFrame.cx+b*curveFrame.cy-1],true)}
+ for(let i=0;i<n;i++){for(let j=i+1;j<n;j++)add(cross(hs[i],hs[j]));let p=hs[i],axis=[0,0,0],k=0;for(let t=1;t<3;t++)if(Math.abs(p[t])<Math.abs(p[k]))k=t;axis[k]=1;add(cross(p,axis))}
+ function search(map){let candidates=[...map.values()].sort((a,b)=>bits(b.mask)-bits(a.mask));let byPoint=hs.map((_,i)=>candidates.filter(c=>c.mask&(1<<i)));let fail=new Set();function visit(mask,left){if(!mask)return [];if(!left)return null;let id=mask+':'+left;if(fail.has(id))return null;let max=0;for(let c of candidates)max=Math.max(max,bits(c.mask&mask));if(!max||bits(mask)>left*max){fail.add(id);return null}let opts=null;for(let i=0;i<n;i++)if(mask&(1<<i)){let a=byPoint[i];if(opts===null||a.length<opts.length)opts=a}let seen=new Set();for(let c of opts.slice().sort((a,b)=>bits(b.mask&mask)-bits(a.mask&mask))){let next=mask&~c.mask;if(seen.has(next))continue;seen.add(next);let r=visit(next,left-1);if(r)return [c.l,...r]}fail.add(id);return null}return visit(full,d)}
+ return search(arr)||search(all);
+}
+function curve(points){let hs=points.filter(p=>!deleted.has(p.k)).map(p=>{let [x,y,z]=p.h;let X=(x-curveFrame.cx*z)/curveFrame.s,Y=(y-curveFrame.cy*z)/curveFrame.s;let n=hypot(X,Y,z);return n?[X/n,Y/n,z/n]:null}).filter(Boolean);if(!hs.length)return {d:0,coeff:[1],m:[[0,0,0]],empty:true,dim:1};for(let d=1;d<=vertices.length;d++){let m=monomials(d),A=hs.map(([x,y,z])=>m.map(([a,b,c])=>x**a*y**b*z**c));let B=nullspace(A,m.length);if(B.length){if(preferPatternCurve&&d>1)return {d,coeff:combine(B),m,dim:B.length};let factors=lineCover(hs,d);return factors?{d:factors.length,factors,dim:B.length}:{d,coeff:combine(B),m,dim:B.length};}}return null;}
+
+// Fixed degree-drop choices; cache candidate cycles until geometry changes.
+function chooseDrop(drop){
+ const n=vertices.length,d=n-drop;if(d<0)return;
+ const points=pairPoints(),N=points.length,old=deleted,oldPreference=preferPatternCurve;
+ if(d===0){deleted=new Set(edges.map(e=>e.k));preferPatternCurve=false;selected=-1;hover=null;hoverLine=-1;update();return;}
+ const signature=JSON.stringify([vertices,pole]);
+ const cached=dropCache.get(drop);
+ const idOf=off=>[...off].sort().join(',');
+ function apply(candidates){if(!candidates.length)return;const current=candidates.findIndex(c=>idOf(c.off)===idOf(deleted));const next=candidates[(current+1)%candidates.length];deleted=new Set(next.off);preferPatternCurve=d>1;selected=-1;hover=null;hoverLine=-1;update();if(model.curve?.d!==d){deleted=old;preferPatternCurve=oldPreference;update();}}
+ if(cached?.signature===signature){apply(cached.candidates);return;}
+
+ const m=monomials(d),low=monomials(d-1),rows=mm=>points.map(p=>mm.map(([a,b,c])=>p.h[0]**a*p.h[1]**b*p.h[2]**c));
+ const A=rows(m),L=rows(low),all=Array.from({length:N},(_,i)=>i),existing=all.filter(i=>!old.has(points[i].k));
+ let seed=(0x9e3779b9^((d+1)*2654435761)^N)>>>0;
+ function rand(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;}
+ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ // Candidate lines: arrangement lines, infinity and all joins of distinct
+ // intersection points. Precompute restriction samples on each projective line.
+ const lines=[];
+ function addLine(l){let z=hypot(...l);if(z<1e-10)return;l=l.map(x=>x/z);if(lines.some(t=>hypot(...cross(t.l,l))<1e-8))return;
+  let axis=[0,0,0],j=0;for(let k=1;k<3;k++)if(Math.abs(l[k])<Math.abs(l[j]))j=k;axis[j]=1;
+  let u=cross(l,axis),q=hypot(...u);u=u.map(x=>x/q);let v=cross(l,u);
+  let tests=Array.from({length:d+1},(_,k)=>{let t=Math.PI*(k+.37)/(d+1),h=u.map((x,i)=>x*Math.cos(t)+v[i]*Math.sin(t));return m.map(([a,b,c])=>h[0]**a*h[1]**b*h[2]**c);});lines.push({l,tests});}
+ vertices.forEach(v=>addLine([v[0]-pole[0],v[1]-pole[1],-1]));addLine([0,0,1]);
+ for(let i=0;i<N;i++)for(let j=0;j<i;j++)addLine(cross(points[i].h,points[j].h));
+ function knownFactors(coeff){let count=0;for(let {tests} of lines){if(tests.every(r=>Math.abs(r.reduce((s,x,i)=>s+x*coeff[i],0))<2e-8))count++;}return count;}
+ let seen=new Set(),candidates=[];
+ function consider(keep,canonical=false){
+  if(keep.length<low.length)return;
+  const id=keep.slice().sort((a,b)=>a-b).join(',');if(seen.has(id))return;seen.add(id);
+  if(nullspace(keep.map(i=>L[i]),low.length).length)return;
+  const B=nullspace(keep.map(i=>A[i]),m.length);if(!B.length)return;
+  const coeff=combine(B);const nFactors=knownFactors(coeff);
+  const off=new Set(all.filter(i=>!keep.includes(i)).map(i=>points[i].k));
+  
+  // Prefer a genuine nonlinear part, then avoid known linear components.
+  // Favor the classical polygon adjoint whenever it has that degree.
+  const visibleLine=d!==1||hypot(coeff[0],coeff[1])>1e-8;
+  const score=(d>1?(nFactors>=d?0:1e6)-nFactors*10000:visibleLine?1e6:0)
+   +keep.length*2-B.length;
+  candidates.push({off,score,nFactors,dim:B.length,canonical});
+ }
+ // Polygon Drop 3 is restricted to Hamiltonian cycles, not merely
+ // arbitrary sets of n deleted intersections. This branch never falls through
+ // to the unrestricted search, including when the geometry is degenerate.
+ if(drop===3 && /^[3-8]$/.test($('preset').value)){
+  function considerCycle(off){
+   const saved=deleted;deleted=new Set(off);
+   const canonical=shadedCells(points).length>0;deleted=saved;
+   consider(all.filter(i=>!off.includes(points[i].k)),canonical);
+  }
+  const cycleOf=order=>order.map((i,j)=>key(i,order[(j+1)%n]));
+  // The original polygon and current angular ordering get first consideration.
+  considerCycle(pattern);
+  const angular=Array.from({length:n},(_,i)=>i).sort((i,j)=>Math.atan2(vertices[i][1]-pole[1],vertices[i][0]-pole[0])-Math.atan2(vertices[j][1]-pole[1],vertices[j][0]-pole[0]));
+  considerCycle(cycleOf(angular));
+  // Fix vertex 0 and identify a tour with its reversal. Enumerate until
+  // enough one-dimensional candidates are found; otherwise exhaust all tours.
+  let unique=candidates.filter(c=>c.dim===1).length;
+  const enough=()=>unique>=64;
+  function visit(order,left){
+   if(enough())return;
+   if(!left.length){
+    if(order[1]>order[n-1])return;
+    const before=candidates.length;considerCycle(cycleOf(order));
+    if(candidates.length>before&&candidates[candidates.length-1].dim===1)unique++;
+    return;
+   }
+   for(const i of left){visit([...order,i],left.filter(j=>j!==i));if(enough())break;}
+  }
+  visit([0],Array.from({length:n-1},(_,i)=>i+1));
+  if(!candidates.length){alert('No Hamiltonian cycle with degree drop 3 was found for the current geometry. The selection has not changed.');return;}
+  if(unique)candidates=candidates.filter(c=>c.dim===1);
+  candidates.sort((a,b)=>Number(b.canonical)-Number(a.canonical)||b.score-a.score);
+  candidates=candidates.slice(0,32);dropCache.set(drop,{signature,candidates});apply(candidates);return;
+ }
+ // Guaranteed fallback (up to numerical rank tolerance): single-point removal
+ // cannot lower minimal degree by more than one, since multiplying by a line
+ // through that point restores the preceding vanishing conditions.
+ function deletionPath(pool){let keep=pool.slice();for(let i of shuffle(pool)){
+  keep=keep.filter(j=>j!==i);
+  if(nullspace(keep.map(j=>L[j]),low.length).length)break;
+  consider(keep);
+ }}
+ for(let t=0;t<12;t++)deletionPath(all);
+ // Include many well-distributed candidates, both nested and independent.
+ // For the first drop, removing an edge cover avoids forced original lines.
+ if(d===vertices.length-2){for(let t=0;t<35;t++){
+  let v=shuffle(Array.from({length:vertices.length},(_,i)=>i)),off=new Set();
+  for(let j=0;j+1<v.length;j+=2)off.add(key(v[j],v[j+1]));
+  if(v.length%2)off.add(key(v[v.length-1],v[0]));
+  consider(all.filter(i=>!off.has(points[i].k)));
+ }}
+ for(let t=0;t<120;t++){
+  const pool=t%3===0?existing:all;
+  const max=Math.min(pool.length,m.length-1),min=low.length;
+  if(max<min)continue;
+  const k=t%3===0?max:Math.max(min,max-Math.floor(rand()*Math.min(max-min+1,5)));
+  consider(shuffle(pool).slice(0,k));
+ }
+ // A one-dimensional kernel takes precedence; retain alternatives only if no
+ // such candidate exists. Keep canonical adjoints first, then prefer fewer line factors.
+ if(candidates.some(c=>c.dim===1))candidates=candidates.filter(c=>c.dim===1);
+ candidates.sort((a,b)=>Number(b.canonical)-Number(a.canonical)||b.score-a.score);
+ candidates=candidates.slice(0,32);dropCache.set(drop,{signature,candidates});apply(candidates);
+}
+
+function findCycle(E){let adj=vertices.map(()=>[]);E.forEach(e=>{adj[e.i].push([e.j,e.k]);adj[e.j].push([e.i,e.k])});let seen=new Set(),path=[],used=[];function dfs(v,parent){seen.add(v);path.push(v);for(let [u,k] of adj[v]){if(u===parent)continue;let idx=path.indexOf(u);if(idx>=0)return new Set([...used.slice(idx),k]);if(!seen.has(u)){used.push(k);let r=dfs(u,v);if(r)return r;used.pop()}}path.pop();return null;}for(let i=0;i<vertices.length;i++)if(!seen.has(i)){let r=dfs(i,-1);if(r)return r}return null}
+function stress(E){if(!E.length)return null;let A=Array.from({length:2*vertices.length},()=>Array(E.length).fill(0));E.forEach((e,j)=>{for(let a=0;a<2;a++){let w=vertices[e.j][a]-vertices[e.i][a];A[2*e.i+a][j]=w;A[2*e.j+a][j]=-w}});let B=nullspace(A,E.length);if(!B.length)return null;let v=combine(B),max=Math.max(...v.map(Math.abs));return new Map(E.map((e,i)=>[e.k,v[i]/max]));}
+// Enumerate bounded cells of the affine line arrangement by walking its
+// embedded finite-segment graph. Rays belong only to unbounded cells.
+function shadedCells(points){
+ if(!/^[3-8]$/.test($('preset').value))return [];
+ const n=vertices.length;
+ if(deleted.size!==n)return [];
+ // The simple-arrangement adjoint uses pairwise distinct projective intersections.
+ // In a non-simple arrangement the correct residual multiplicities are not modeled.
+ if(points.some(p=>hypot(...p.h)<1e-12))return [];
+ for(let i=0;i<points.length;i++)for(let j=0;j<i;j++){
+  if(hypot(...cross(points[i].h,points[j].h))<1e-9)return [];
+ }
+ const nodes=[],byLine=vertices.map(()=>new Set());
+ for(const p of points){
+  const q=finitePoint(p);if(!q||!q.every(Number.isFinite))continue;
+  let id=nodes.findIndex(v=>hypot(v.q[0]-q[0],v.q[1]-q[1])<=1e-8*Math.max(1,hypot(...q),hypot(...v.q)));
+  if(id<0){id=nodes.length;nodes.push({q,off:true,adj:new Set(),keys:[],lines:new Set()});}
+  nodes[id].off=nodes[id].off&&deleted.has(p.k);
+  nodes[id].keys.push(p.k);nodes[id].lines.add(p.i);nodes[id].lines.add(p.j);
+  byLine[p.i].add(id);byLine[p.j].add(id);
+ }
+ byLine.forEach((ids,i)=>{
+  const [a,b]=vertices[i].map((v,k)=>v-pole[k]);
+  if(hypot(a,b)<1e-12)return;
+  const ordered=[...ids].sort((u,v)=>{const p=nodes[u].q,q=nodes[v].q;return -b*(p[0]-q[0])+a*(p[1]-q[1]);});
+  for(let j=1;j<ordered.length;j++){const u=ordered[j-1],v=ordered[j];nodes[u].adj.add(v);nodes[v].adj.add(u);}
+ });
+ const nbr=nodes.map(v=>[...v.adj].sort((i,j)=>{let p=nodes[i].q,q=nodes[j].q;return Math.atan2(p[1]-v.q[1],p[0]-v.q[0])-Math.atan2(q[1]-v.q[1],q[0]-v.q[0]);}));
+ const seen=new Set(),cells=[];
+ for(let start=0;start<nodes.length;start++)for(const next of nbr[start]){
+  const first=`${start}:${next}`;if(seen.has(first))continue;
+  let u=start,v=next,face=[],closed=false;
+  while(true){const e=`${u}:${v}`;if(seen.has(e)){closed=e===first;break;}seen.add(e);face.push(u);
+   const ring=nbr[v],k=ring.indexOf(u);if(k<0)break;const w=ring[(k+ring.length-1)%ring.length];u=v;v=w;
+  }
+  if(!closed||face.length<3||new Set(face).size!==face.length||!face.every(i=>nodes[i].off))continue;
+  const poly=face.map(i=>nodes[i].q),o=poly[0];let twiceArea=0,scale=0;
+  for(let j=1;j<poly.length;j++){let a=poly[j].map((x,k)=>x-o[k]),b=poly[(j+1)%poly.length].map((x,k)=>x-o[k]);twiceArea+=a[0]*b[1]-a[1]*b[0];scale=Math.max(scale,hypot(...a));}
+  if(twiceArea>1e-12*scale*scale)cells.push({poly,face});
+ }
+ // A unique eligible bounded face must use every arrangement line exactly
+ // once, and its simple corners must be precisely the removed intersections.
+ if(cells.length!==1)return [];
+ const {poly,face}=cells[0];
+ if(face.length!==n||face.some(i=>nodes[i].keys.length!==1))return [];
+ const sides=new Set();
+ for(let i=0;i<n;i++){
+  const a=nodes[face[i]],b=nodes[face[(i+1)%n]];
+  const common=[...a.lines].filter(j=>b.lines.has(j));
+  if(common.length!==1||sides.has(common[0]))return [];
+  sides.add(common[0]);
+ }
+ const corners=new Set(face.flatMap(i=>nodes[i].keys));
+ if(corners.size!==deleted.size||[...deleted].some(k=>!corners.has(k)))return [];
+ return [poly];
+}
+function drawShadedCells(c,g){
+ c.fillStyle='#e4e8ed';
+ for(const poly of model.cells||[]){c.beginPath();poly.forEach((p,i)=>{const q=g.to(p);if(i)c.lineTo(...q);else c.moveTo(...q);});c.closePath();c.fill();}
+}
+function update(){let points=pairPoints();curveFrame={cx:0,cy:0,s:1};let E=edges.filter(e=>deleted.has(e.k));let st=stress(E),cy=st?null:findCycle(E);model={points,E,st,cy,curve:curve(points),cells:shadedCells(points)};refreshAnnotations();schedule()}
+function refreshAnnotations(){if(!model)return;const n=vertices.length;const d=model.curve?.d;$('drop3').title=/^[3-8]$/.test($('preset').value)?'Cycle through Hamiltonian cycles with degree drop 3':'Cycle through configurations with degree drop 3';for(let k=3;k<=6;k++){$('drop'+k).hidden=k>n;$('drop'+k).disabled=d===undefined;}$('degree').textContent=`Lines: ${n}`+(showCurve?(d===undefined?'  ·  Degree: undetermined':`  ·  Degree: ${d}  ·  Degree drop: ${n-d}`):'');}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;render()})}}
+function geom(canvas,view){let w=canvas.clientWidth,h=canvas.clientHeight,f=Math.min(w,h)/(2*view.s);return {w,h,f,to:p=>[w/2+(p[0]-view.cx)*f,h/2-(p[1]-view.cy)*f],from:(x,y)=>[view.cx+(x-w/2)/f,view.cy-(y-h/2)/f]}}
+function context(canvas){const dpr=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}let c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return c}
+function line(c,a,b,color,width=1,dash=[]){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+function dot(c,p,r,fill,stroke=null){c.beginPath();c.arc(...p,r,0,TAU);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke()}}
+// Marching squares: share one crossing per grid edge, then trace connected
+// contours. A canvas join only applies to consecutive segments in one subpath.
+function contourPaths(g,obj){
+ if(!(g.w>0&&g.h>0&&g.f>0))return [];
+ const step=Math.max(2,Math.max(g.w,g.h)/650),nx=Math.ceil(g.w/step),ny=Math.ceil(g.h/step),dx=g.w/nx,dy=g.h/ny;
+ // Evaluate the affine polynomial by nested Horner evaluation.
+ const d=obj.d,coeff=Array.from({length:d+1},(_,i)=>new Float64Array(d-i+1));
+ obj.m.forEach(([i,j],k)=>coeff[i][j]=obj.coeff[k]);
+ const [wx,wy]=g.from(0,0),x0=(wx-curveFrame.cx)/curveFrame.s,y0=(wy-curveFrame.cy)/curveFrame.s,f=g.f*curveFrame.s;
+ function val(a,b){const x=x0+a/f,y=y0-b/f;let out=0;for(let i=d;i>=0;i--){let row=0;for(let j=d-i;j>=0;j--)row=row*y+coeff[i][j];out=out*x+row;}return out;}
+ const stride=nx+1,rows=new Float64Array(stride*(ny+1));
+ for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)rows[j*stride+i]=val(i*dx,j*dy);
+ const nodes=new Map(),segments=[];
+ // Grid edge IDs, not rounded floating point coordinates, identify joins.
+ // Horizontal edges precede vertical edges in the ID space.
+ const offset=nx*(ny+1);
+ function crossing(i,j,vertical){
+  const id=vertical?offset+j*stride+i:j*nx+i;
+  if(nodes.has(id))return id;
+  const a=rows[j*stride+i],b=rows[j*stride+i+(vertical?stride:1)];
+  const x=i*dx,y=j*dy,ux=vertical?0:dx,uy=vertical?dy:0;
+  // Refine the edge root inside its sign-changing bracket. The crossing is
+  // computed once and reused verbatim by both adjacent cells.
+  let lo=0,hi=1,vl=a,vh=b,t=0;
+  if(a===0)t=0;else if(b===0)t=1;else{
+   for(let k=0;k<7;k++){
+    t=lo+(hi-lo)*vl/(vl-vh);
+    if(!(t>lo&&t<hi))t=(lo+hi)/2;
+    const v=val(x+t*ux,y+t*uy);
+    if(v===0)break;
+    if((v>=0)===(vl>=0)){lo=t;vl=v;}else{hi=t;vh=v;}
+    if((hi-lo)*Math.max(dx,dy)<.025)break;
+   }
+  }
+  nodes.set(id,{p:[x+t*ux,y+t*uy],edges:[]});return id;
+ }
+ function connect(a,b){const k=segments.length;segments.push([a,b]);nodes.get(a).edges.push(k);nodes.get(b).edges.push(k);}
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+  const k=j*stride+i,v=[rows[k],rows[k+1],rows[k+stride+1],rows[k+stride]],sign=v.map(x=>x>=0);
+  if(sign.every(x=>x===sign[0]))continue;
+  const e=[];
+  if(sign[0]!==sign[1])e.push(crossing(i,j,false));
+  if(sign[1]!==sign[2])e.push(crossing(i+1,j,true));
+  if(sign[2]!==sign[3])e.push(crossing(i,j+1,false));
+  if(sign[3]!==sign[0])e.push(crossing(i,j,true));
+  if(e.length===2)connect(e[0],e[1]);
+  else if(e.length===4){const center=val((i+.5)*dx,(j+.5)*dy);if((center>=0)===sign[0]){connect(e[0],e[1]);connect(e[2],e[3]);}else{connect(e[0],e[3]);connect(e[1],e[2]);}}
+ }
+ const used=new Uint8Array(segments.length),paths=[];
+ function trace(start,first){
+  const points=[nodes.get(start).p];let at=start,edge=first,closed=false;
+  while(edge!==undefined&&!used[edge]){used[edge]=1;const [a,b]=segments[edge];at=a===at?b:a;if(at===start){closed=true;break;}const node=nodes.get(at);points.push(node.p);edge=node.edges.find(k=>!used[k]);}
+  if(points.length>1)paths.push({points,closed});
+ }
+ // Open contours first, then closed loops. Do not bridge unrelated branches.
+ for(const [id,node] of nodes)if(node.edges.length!==2)for(const k of node.edges)if(!used[k])trace(id,k);
+ for(let k=0;k<segments.length;k++)if(!used[k])trace(segments[k][0],k);
+ return paths;
+}
+function drawCurve(c,g){let obj=model.curve;if(!obj||obj.empty)return;if(obj.factors){for(let [a,b,c0] of obj.factors){let A=a/(g.f*curveFrame.s),B=-b/(g.f*curveFrame.s),C=c0+a*(primalView.cx-curveFrame.cx)/curveFrame.s+b*(primalView.cy-curveFrame.cy)/curveFrame.s-A*g.w/2-B*g.h/2,pts=[];function add(x,y){if(x>=-1e-6&&x<=g.w+1e-6&&y>=-1e-6&&y<=g.h+1e-6&&!pts.some(p=>hypot(p[0]-x,p[1]-y)<1e-6))pts.push([x,y])}if(Math.abs(B)>1e-14)for(let x of [0,g.w])add(x,-(A*x+C)/B);if(Math.abs(A)>1e-14)for(let y of [0,g.h])add(-(B*y+C)/A,y);if(pts.length>=2)line(c,pts[0],pts[1],'#1560ac',3.5)}return}c.save();c.beginPath();c.strokeStyle='#1560ac';c.lineWidth=3.5;c.lineJoin='round';c.lineCap='round';for(const {points,closed} of contourPaths(g,obj)){c.moveTo(...points[0]);for(let i=1;i<points.length;i++)c.lineTo(...points[i]);if(closed)c.closePath();}c.stroke();c.restore();}
+function primalLine(v,g){let a=v[0]-pole[0],b=v[1]-pole[1];if(hypot(a,b)<1e-12)return null;let xmin=g.from(0,0)[0],xmax=g.from(g.w,0)[0],ymax=g.from(0,0)[1],ymin=g.from(0,g.h)[1],p=[];if(Math.abs(b)>1e-12)for(let x of [xmin,xmax]){let y=(1-a*x)/b;if(y>=ymin-1e-8&&y<=ymax+1e-8)p.push([x,y])}if(Math.abs(a)>1e-12)for(let y of [ymin,ymax]){let x=(1-b*y)/a;if(x>=xmin-1e-8&&x<=xmax+1e-8)p.push([x,y])}let q=p.filter((a,i)=>!p.slice(0,i).some(b=>hypot(a[0]-b[0],a[1]-b[1])<1e-9));return q.length>=2?[g.to(q[0]),g.to(q[1])]:null}
+function infinityMarkers(g,p){let [x,y]=p.h;let n=hypot(x,y);if(n<1e-12)return [];x/=n;y/=-n;let t=Math.min((g.w/2-14)/Math.max(Math.abs(x),1e-12),(g.h/2-14)/Math.max(Math.abs(y),1e-12));return [1,-1].map(sign=>[g.w/2+sign*t*x,g.h/2+sign*t*y]);}
+function drawInfinity(c,g,p){let off=deleted.has(p.k);for(let q of infinityMarkers(g,p)){dot(c,q,5,off?'white':'#262b32',off?'#c2c7cd':null);c.fillStyle=hover===p.k?'#1560ac':'#777';c.fillText('∞',q[0]+(q[0]>g.w/2?-13:7),q[1]+(q[1]>g.h/2?-7:12));if(hover===p.k)dot(c,q,8,'#ffffff00','#1560ac')}}
+// Stable labels: follow a directed endpoint of the clipped line, never other labels.
+function frameLabel(g,a,b,v,textWidth){
+ const tx=v[1]-pole[1],ty=v[0]-pole[0],len=hypot(tx,ty);
+ if(len<1e-12)return null;
+ const dx=tx/len,dy=ty/len,nx=-dy,ny=dx;
+ const edgeInset=5, mx=textWidth/2+4+edgeInset,my=10+edgeInset;
+ if(g.w<=2*mx||g.h<=2*my)return null;
+ // Offset the entire label rectangle from the line, including its white halo.
+ const gap=Math.abs(nx)*(mx-edgeInset)+Math.abs(ny)*(my-edgeInset)+4;
+ for(const sign of [1,-1]){
+  const x=a[0]+sign*gap*nx,y=a[1]+sign*gap*ny;
+  let lo=-Infinity,hi=Infinity,ok=true;
+  for(const [p,d,min,max] of [[x,dx,mx,g.w-mx],[y,dy,my,g.h-my]]){
+   if(Math.abs(d)<1e-12){if(p<min||p>max)ok=false;continue;}
+   const t0=(min-p)/d,t1=(max-p)/d;
+   lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1));
+  }
+  if(ok&&lo<=hi)return [x+hi*dx,y+hi*dy];
+ }
+ return null;
+}
+function paintLabel(c,text,x,y){
+ c.save();c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.94)';c.strokeText(text,x,y);c.fillText(text,x,y);c.restore();
+}
+// Distance from a segment to an axis-aligned label box, in screen pixels.
+function segmentBoxDistance(a,b,x,y,hx,hy){
+ const dx=b[0]-a[0],dy=b[1]-a[1];let lo=0,hi=1,intersects=true;
+ for(const [p,d,min,max] of [[a[0],dx,x-hx,x+hx],[a[1],dy,y-hy,y+hy]]){
+  if(Math.abs(d)<1e-10){if(p<min||p>max)intersects=false;continue;}
+  const u=(min-p)/d,v=(max-p)/d;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));
+ }
+ if(intersects&&lo<=hi)return 0;
+ const pointBox=p=>hypot(Math.max(0,Math.abs(p[0]-x)-hx),Math.max(0,Math.abs(p[1]-y)-hy));
+ let dist=Math.min(pointBox(a),pointBox(b));
+ for(const sx of [-1,1])for(const sy of [-1,1])dist=Math.min(dist,segmentDist(x+sx*hx,y+sy*hy,a,b));
+ return dist;
+}
+// Prefer a nearby outward-facing label, with all displayed edges considered.
+function dualLabelPositions(c,g,pts){
+ const center=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]);
+ const segs=edges.map(e=>{let stress=showCurve?Math.abs(model.st?.get(e.k)||0):0;
+  let width=stress>1e-6?2.4+4*Math.sqrt(stress):showCurve&&model.cy?.has(e.k)?4:deleted.has(e.k)?2.2:1.6;
+  return {a:pts[e.i],b:pts[e.j],pad:width/2+2,weight:deleted.has(e.k)?3:1};});
+ return pts.map((p,i)=>{
+  if(p[0]<0||p[0]>g.w||p[1]<0||p[1]>g.h)return null;
+  const hx=c.measureText(String(i+1)).width/2+3,hy=9;
+  if(g.w<2*(hx+4)||g.h<2*(hy+4))return null;
+  const outward=hypot(p[0]-center[0],p[1]-center[1])>1e-7?Math.atan2(p[1]-center[1],p[0]-center[0]):-Math.PI/4;
+  let best=null,bestScore=Infinity;
+  for(const gap of [9,14,20,27,35])for(let j=0;j<24;j++){
+   const k=j===0?0:(j%2?1:-1)*Math.ceil(j/2),angle=outward+k*TAU/24,ux=Math.cos(angle),uy=Math.sin(angle);
+   const r=gap+Math.abs(ux)*hx+Math.abs(uy)*hy;
+   const x=p[0]+r*ux,y=p[1]+r*uy;
+   if(x<hx+4||x>g.w-hx-4||y<hy+4||y>g.h-hy-4)continue;
+   let score=(gap-9)*.85+Math.abs(k)*.65;
+   for(const e of segs){const d=segmentBoxDistance(e.a,e.b,x,y,hx,hy);if(d<e.pad)score+=e.weight*(65+12*(e.pad-d));else if(d<e.pad+3)score+=e.weight*(e.pad+3-d);}
+   for(let m=0;m<pts.length;m++){if(m===i)continue;const q=pts[m],d=hypot(Math.max(0,Math.abs(q[0]-x)-hx),Math.max(0,Math.abs(q[1]-y)-hy));if(d<9)score+=180+12*(9-d);}
+   if(score<bestScore-1e-8){bestScore=score;best=[x,y];}
+  }
+  return best||[clamp(p[0]+12,hx+4,g.w-hx-4),clamp(p[1]-12,hy+4,g.h-hy-4)];
+ });
+}
+function render(){if(!model)return;let pc=context(P),dc=context(D),pg=geom(P,primalView),dg=geom(D,dualView);pc.font='15px system-ui';dc.font='15px system-ui';drawShadedCells(pc,pg);const segments=[];vertices.forEach((v,i)=>{let seg=primalLine(v,pg);if(!seg)return;line(pc,...seg,showCurve?'#c5cbd1':'#858e98',1.2);segments.push([...seg,i])});if(hoverLine>=0&&vertices[hoverLine]){let seg=primalLine(vertices[hoverLine],pg);if(seg)line(pc,...seg,showCurve?'#a5afba':'#8493a1',2.2)}if(showCurve)drawCurve(pc,pg);model.points.forEach(p=>{if(Math.abs(p.h[2])<=1e-10){drawInfinity(pc,pg,p);return;}let q=pg.to([p.h[0]/p.h[2],p.h[1]/p.h[2]]),off=deleted.has(p.k);dot(pc,q,off?4.1:4.8,off?'white':'#262b32',off?'#c2c7cd':null);if(hover===p.k)dot(pc,q,8,'#ffffff00','#1560ac')});let offscreen=model.points.filter(p=>Math.abs(p.h[2])>1e-10&&(()=>{let q=pg.to([p.h[0]/p.h[2],p.h[1]/p.h[2]]);return q[0]<0||q[0]>pg.w||q[1]<0||q[1]>pg.h})()).length; if(offscreen){pc.fillStyle='#7c8490';pc.fillText(`${offscreen} off-screen`,18,pg.h-46)};
+ // Draw inactive edges first so active edges and highlights remain prominent.
+ edges.forEach(e=>{if(!deleted.has(e.k))line(dc,dg.to(vertices[e.i]),dg.to(vertices[e.j]),hover===e.k?'#9eb4cb':'#d9dde2',hover===e.k?1.6:1.15)});
+ edges.forEach(e=>{if(deleted.has(e.k))line(dc,dg.to(vertices[e.i]),dg.to(vertices[e.j]),'#222831',2.2)});
+ edges.forEach(e=>{if(!deleted.has(e.k))return;let s=model.st?.get(e.k)||0,isCycle=model.cy?.has(e.k),a=dg.to(vertices[e.i]),b=dg.to(vertices[e.j]);if(showCurve&&Math.abs(s)>1e-6)line(dc,a,b,s>0?'#e60018':'#0057ff',2.4+4*Math.sqrt(Math.abs(s)));else if(showCurve&&isCycle)line(dc,a,b,'#ff8200',4)});
+ vertices.forEach((v,i)=>{let p=dg.to(v);dot(dc,p,selected===i?8:6,selected===i?'#1560ac':'#222831')});origin(pc,pg.to([0,0]));origin(dc,dg.to(pole));
+ pc.fillStyle='#65707e';for(const [a,b,i] of segments){let text=String(i+1);const pos=frameLabel(pg,a,b,vertices[i],pc.measureText(text).width);if(pos)paintLabel(pc,text,...pos);}
+ dc.fillStyle='#444b54';if(dg.w>0&&dg.h>0){const labels=dualLabelPositions(dc,dg,vertices.map(v=>dg.to(v)));labels.forEach((p,i)=>{if(p)paintLabel(dc,String(i+1),...p);});}}
+
+function origin(c,p){dot(c,p,3.2,'#777','#fff');}
+function nearestPoint(x,y){let g=geom(P,primalView),best=null,dist=12;for(let p of model.points){let locations=Math.abs(p.h[2])<=1e-10?infinityMarkers(g,p):[g.to([p.h[0]/p.h[2],p.h[1]/p.h[2]])];for(let a of locations){let d=hypot(x-a[0],y-a[1]);if(d<dist){dist=d;best=p.k}}}return best}
+function nearestVertex(x,y){let g=geom(D,dualView),best=-1,dist=14;vertices.forEach((v,i)=>{let p=g.to(v),d=hypot(x-p[0],y-p[1]);if(d<dist){dist=d;best=i}});return best}
+function segmentDist(x,y,a,b){let dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
+function nearestEdge(x,y){let g=geom(D,dualView),best=null,dist=9;for(let e of edges){let d=segmentDist(x,y,g.to(vertices[e.i]),g.to(vertices[e.j]));if(d<dist){dist=d;best=e.k}}return best}
+function lineHits(x,y){let g=geom(P,primalView),q=g.from(x,y);return vertices.map((v,i)=>{let a=v[0]-pole[0],b=v[1]-pole[1],n=hypot(a,b);return {i,d:n<1e-12?Infinity:Math.abs(a*q[0]+b*q[1]-1)*g.f/n}}).filter(h=>h.d<=12).sort((a,b)=>a.d-b.d||a.i-b.i)}
+function nearestLine(x,y){return lineHits(x,y)[0]?.i??-1}
+function toggle(k){if(!k)return;preferPatternCurve=false;deleted.has(k)?deleted.delete(k):deleted.add(k);selected=-1;update()}
+function pos(ev,canvas){let r=canvas.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top]}
+for(let canvas of [P,D]){
+ const view=()=>canvas===P?primalView:dualView;
+ canvas.addEventListener('pointerdown',ev=>{
+  if(drag||!(ev.button===0||ev.button===1))return;
+  ev.preventDefault();let [x,y]=pos(ev,canvas),v=view(),g=geom(canvas,v),i=-1,k=null,mode='pan',candidates=[];
+  if(!ev.shiftKey&&ev.button!==1){
+   if(canvas===D){i=nearestVertex(x,y);if(i>=0)mode='vertex';else{k=nearestEdge(x,y);if(k)mode='pan';}}
+   else{k=nearestPoint(x,y);let hits=lineHits(x,y);if(hits.length){i=hits[0].i;mode='line';candidates=hits.filter(h=>h.d-hits[0].d<=2&&h.d<=5).map(h=>h.i);}}
+  }
+  drag={canvas,id:ev.pointerId,mode,i,k,candidates,x,y,moved:false,initial:{...v},f:g.f,panViews:[[primalView,{...primalView},geom(P,primalView).f],[dualView,{...dualView},geom(D,dualView).f]],forced:ev.shiftKey||ev.button===1,orig:i>=0?vertices[i].slice():null,start:g.from(x,y)};
+  canvas.setPointerCapture(ev.pointerId);canvas.style.cursor='grabbing';
+ });
+ canvas.addEventListener('pointermove',ev=>{let [x,y]=pos(ev,canvas);
+  if(drag&&drag.canvas===canvas&&drag.id===ev.pointerId){
+   if(!drag.moved&&hypot(x-drag.x,y-drag.y)>3){
+    drag.moved=true;
+    if(canvas===P&&drag.mode==='line'&&drag.candidates.length>1){let dx=x-drag.x,dy=-(y-drag.y),score=j=>{let a=vertices[j][0]-pole[0],b=vertices[j][1]-pole[1];return Math.abs(a*dx+b*dy)/Math.max(hypot(a,b),1e-12)};drag.i=drag.candidates.reduce((best,j)=>score(j)>score(best)+.15?j:best,drag.i);drag.orig=vertices[drag.i].slice();}if(canvas===P&&drag.mode==='line'){hoverLine=drag.i;hover=null;}
+   }if(!drag.moved)return;
+   if(drag.mode==='pan'){for(const [v,initial,f] of drag.panViews){v.cx=initial.cx-(x-drag.x)/f;v.cy=initial.cy+(y-drag.y)/f;}hover=null;hoverLine=-1;schedule();return;}
+   if(drag.mode==='vertex'){let q=geom(D,dualView).from(x,y);if(vertices.some((v,i)=>i!==drag.i&&hypot(v[0]-q[0],v[1]-q[1])<.025))return;vertices[drag.i]=q;}
+   else{let [a,b]=drag.orig.map((v,i)=>v-pole[i]),q=geom(P,primalView).from(x,y),dx=q[0]-drag.start[0],dy=q[1]-drag.start[1],z=1+a*dx+b*dy;if(Math.abs(z)<.03)return;vertices[drag.i]=[pole[0]+a/z,pole[1]+b/z];}update();return;
+  }
+  hover=canvas===P?nearestPoint(x,y):nearestVertex(x,y)>=0?null:nearestEdge(x,y);hoverLine=canvas===P&&!ev.shiftKey?nearestLine(x,y):-1;canvas.style.cursor=ev.shiftKey?'grab':hover?'pointer':hoverLine>=0?'move':'grab';schedule();
+ });
+ canvas.addEventListener('pointerup',ev=>{if(!drag||drag.canvas!==canvas||drag.id!==ev.pointerId)return;let d=drag;drag=null;canvas.style.cursor='grab';if(!d.moved&&!d.forced){if(d.k)toggle(d.k);else if(d.mode==='vertex'){let i=d.i;if(selected>=0&&selected!==i)toggle(key(selected,i));else selected=selected===i?-1:i;}else if(canvas===D)selected=-1;}schedule();});
+ const cancel=ev=>{if(drag?.canvas===canvas&&drag.id===ev.pointerId){drag=null;canvas.style.cursor='grab';schedule();}};
+ canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);canvas.addEventListener('pointerleave',()=>{hover=null;hoverLine=-1;schedule()});
+ canvas.addEventListener('wheel',ev=>{ev.preventDefault();if(drag)return;const views=[primalView,dualView];const minFactor=Math.max(...views.map(v=>Math.min(.04/v.s,1))),maxFactor=Math.min(...views.map(v=>Math.max(100/v.s,1)));const factor=clamp(Math.exp(ev.deltaY*.001),minFactor,maxFactor);for(const v of views)v.s*=factor;schedule()},{passive:false});
+ canvas.addEventListener('dblclick',ev=>{let [x,y]=pos(ev,canvas);if(!ev.shiftKey&&(canvas===P?(nearestLine(x,y)>=0||nearestPoint(x,y)):(nearestVertex(x,y)>=0||nearestEdge(x,y))))return;resetViews();schedule()});
+}
+function setViewMode(mode){
+ const main=document.querySelector('main');main.dataset.mode=mode;
+ $('primalPane').inert=false;$('dualPane').inert=mode==='primal';
+ $('showBoth').textContent=mode==='both'?'Hide graph':'Show graph';$('showBoth').setAttribute('aria-pressed',String(mode==='both'));hover=null;hoverLine=-1;schedule();
+}
+$('showBoth').addEventListener('click',()=>setViewMode(document.querySelector('main').dataset.mode==='both'?'primal':'both'));
+$('curveToggle').addEventListener('click',()=>{showCurve=!showCurve;$('curveToggle').textContent=showCurve?'Hide curve':'Show curve';$('curveToggle').setAttribute('aria-pressed',String(showCurve));refreshAnnotations();schedule()});$('preset').addEventListener('change',load);$('allPoints').addEventListener('click',()=>{preferPatternCurve=false;deleted.clear();selected=-1;hover=null;hoverLine=-1;update()});for(let k=3;k<=6;k++)$('drop'+k).addEventListener('click',()=>chooseDrop(k));$('reset').addEventListener('click',()=>{vertices=originalVertices.map(v=>v.slice());pole=originalPole.slice();dropCache.clear();selected=-1;hover=null;hoverLine=-1;update()});$('full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()});new ResizeObserver(schedule).observe(document.querySelector('main'));load();
+</script></body></html>

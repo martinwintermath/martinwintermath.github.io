@@ -4,10 +4,22 @@
 # slides, video, and additional links (label/url) are optional.
 # Tags generate the topic filters, using the same vocabulary as publications.yml.
 talks:
+  - title: "I wasn't doing rigidity, but here we are ... -- AI, Adjoints and Affine stresses"
+    tags: [Rigidity Theory, Algebraic Geometry, AI]
+    presentations:
+      - date: '2026-12-21'
+        event: 'Online meeting "AI in Rigidity"'
+        slides: 'pdf/slides/2026_ai_for_rigidity.pdf'
+        links:
+          - label: 'Applet: Cayley-Bacharach'
+            url: 'applets/cayley-bacharach.html'
+          - label: 'Applet: Projective Duality'
+            url: 'applets/curve-fitting-dual.html'
+
   - title: 'Being non-afraid of non-convexity -- A minimalist framework for geometric PL complexes'
     tags: [Polytopes, Topology]
     presentations:
-      - date: '2026'
+      - date: '2026-08-07'
         event: 'Workshop [Discrete Geometric Structures 2026](https://www.geometrie.tuwien.ac.at/ig/events/dgs2026/)'
         institution: 'TU Wien'
         slides: 'pdf/slides/2026_vienna.pdf'
@@ -15,7 +27,7 @@ talks:
   - title: 'Polytope Rigidity -- Generic, Concrete and Universal'
     tags: [Polytopes, Rigidity Theory]
     presentations:
-      - date: '2026'
+      - date: '2026-05-18'
         event: 'ICMS Workshop [Rigid Structures in Algebraic Combinatorics and Algebraic Statistics](https://icms.ac.uk/activities/workshop/rigid_structures_in_algebraic_combinatorics_algebraic_statistics)'
         institution: 'Edinburgh'
         slides: 'pdf/slides/2026_edinburgh.pdf'
@@ -83,21 +95,21 @@ talks:
         event: 'Geometry Seminar'
         institution: 'TU Vienna'
         slides: 'pdf/slides/2025_vienna.pdf'
-      - date: '2024'
+      - date: '2024-11-20'
         event: '[MATH+ Spotlight Talk](https://mathplus.de/research-2/spotlight/)'
         slides: 'pdf/slides/2024_berlin_spotlight.pdf'
 
   - title: 'The Stress-Flex Conjecture -- A riddle of rigidity in coned polytopes'
     tags: [Polytopes, Rigidity Theory, Convex Geometry, Wachspress Geometry]
     presentations:
-      - date: '2024'
+      - date: '2024-09-12'
         event: 'Kick-Off Workshop of the SPP 2458 "Combinatorial Synergies"'
         slides: 'pdf/slides/2024_kick_off_Osnabrueck.pdf'
 
   - title: 'Wachspress Coordinates - a bridge between algebra, geometry and combinatorics'
     tags: [Polytopes, Algebraic Geometry, Wachspress Geometry]
     presentations:
-      - date: '2024'
+      - date: '2024-03-22'
         event: 'Combinatorial Coworkspace'
         institution: 'Kleinwalsertal'
         slides: 'pdf/slides/2024_cocow.pdf'
@@ -105,7 +117,7 @@ talks:
   - title: 'Rigidity of Polyhedral Spheres beyond Triangulations'
     tags: [Polytopes, Rigidity Theory, Topology]
     presentations:
-      - date: '2024'
+      - date: '2024-03-06'
         event: 'Landscapes of Rigidity Workshop during the RICAM Special Semester on Rigidity and Flexibility'
         institution: 'Linz'
         slides: 'pdf/slides/2024_landscapes_of_rigidity_Linz.pdf'
@@ -113,7 +125,7 @@ talks:
   - title: 'Wachspress Objects and the Reconstruction of Convex Polytopes from Partial Data'
     tags: [Polytopes, Wachspress Geometry, Algebraic Geometry]
     presentations:
-      - date: '2024'
+      - date: '2024-02-07'
         event: 'Seminar'
         institution: 'KTH Stockholm'
         slides: 'pdf/slides/2024_kth.pdf'
@@ -121,7 +133,7 @@ talks:
   - title: "Kalai's 3^d^ Conjecture for Coordinate Symmetric Polytopes"
     tags: [Polytopes, Convex Geometry, Symmetry]
     presentations:
-      - date: '2024'
+      - date: '2024-01-17'
         event: 'Workshop on Geometric and Algebraic Combinatorics'
         institution: 'Santander'
         slides: 'pdf/slides/2024_gac_santander.pdf'

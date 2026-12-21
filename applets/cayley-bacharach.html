@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive cubic pencil</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#fff;font:14px system-ui,sans-serif;color:#334155}#cubic{max-width:1100px;margin:auto;border:1px solid #dce1e8;border-radius:12px;overflow:hidden} .bar,.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px} .legend{display:flex;gap:6px;align-items:center;white-space:nowrap} .line{width:20px;height:3px;border-radius:4px;display:inline-block}canvas{display:block;width:100%;height:clamp(390px,72vh,850px);touch-action:none;cursor:crosshair;border-block:1px solid #e5e7eb}button{font:inherit;background:#fff;color:#334155;border:1px solid #cbd5e1;border-radius:7px;padding:7px 10px;cursor:pointer}button:hover{background:#f1f5f9}.dot{width:11px;height:11px;border:2px solid #334155;border-radius:50%;display:inline-block;background:white}label{color:#000;font-weight:500;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}input{accent-color:#475569}#status{font-size:12px;color:#64748b;padding:0 12px 12px}#formula{font:13px ui-monospace,monospace;color:#7c3aed;padding:0 12px 9px}.tools{margin-left:auto;display:flex;gap:5px}.toggles{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.weights{padding-top:0;gap:12px 24px}.weight-control{display:flex;align-items:center;gap:8px;flex:1 1 270px;min-width:0}.weight-control input{flex:1;min-width:65px;max-width:230px}.weight-control output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums;color:#334155;font-size:12px}
+@media(max-width:500px){body{padding:4px}.bar,.foot{gap:8px}.toggles{margin-left:0}}
+</style>
+</head><body>
+<div id="cubic">
+<div class="bar"><button id="random">⤨ Randomize</button><button id="grid">▦ Square grid</button><button id="reset">Reset</button><div class="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div></div>
+<canvas id="plane" aria-label="Interactive cubic pencil. Click empty space to move the free point, or drag an existing intersection or optional gray line."></canvas>
+<div class="foot"><span class="legend"><i class="line" style="background:#83a9e9"></i>d, e, f</span><span class="legend"><i class="line" style="background:#efab80"></i>a, b, c</span><span id="extraLegend" class="legend" style="display:none"><i class="line" style="background:#ababab"></i>u, v</span><span id="curveLegend" class="legend"><i class="line" style="background:#7c3aed;height:4px"></i>Cubic</span></div>
+<div class="foot" style="padding-top:0"><span class="legend"><i class="dot"></i>Intersection</span><span class="legend"><i class="dot" style="background:#111111;border-color:#111111"></i>Free point</span><div class="toggles"><label><input type="checkbox" id="labels">Labels</label><label><input type="checkbox" id="extra">P-lines</label><label><input type="checkbox" id="curve" checked>Cubic</label></div></div>
+<div class="foot weights">
+<div class="weight-control"><label for="lineWidth">Line thickness</label><input id="lineWidth" type="range" min="0.5" max="8" step="0.05" value="2.5"><output id="lineWidthValue" for="lineWidth">2.5 px</output></div>
+<div class="weight-control"><label for="curveWidth">Cubic thickness</label><input id="curveWidth" type="range" min="0.5" max="10" step="0.05" value="4.0"><output id="curveWidthValue" for="curveWidth">4.0 px</output></div>
+</div>
+<div id="formula"></div><div id="status"></div>
+</div>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('plane'),ctx=canvas.getContext('2d');
+const purple='#7c3aed',black='#111111',ink='#334155',gray='#ababab';
+let L,M,P,T,zoom=1,W=0,H=0,S=1,drag=null,queued=false,points=[];
+const blueNames=['d','e','f'],orangeNames=['a','b','c'],grayNames=['u','v'],rand=(a,b)=>a+(b-a)*Math.random();
+function normalize(l){const n=Math.hypot(l[0],l[1]);return n>1e-12?l.map(v=>v/n):null;}
+function reset(){L=[[-.16,1,1.9],[-.07,1,0],[.12,1,-1.9]].map(normalize);M=[[1,-.12,2.4],[1,.18,0],[1,-.10,-2.4]].map(normalize);P={x:3.65,y:2.55};T=[.38,1.95];zoom=1;drag=null;}
+reset();
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function intersect(a,b){const h=cross(a,b),n=Math.hypot(...h);return n>1e-10?h.map(v=>v/n):null;}
+function affine(h){return h&&Math.abs(h[2])>1e-9?{x:h[0]/h[2],y:h[1]/h[2]}:null;}
+function evalLine(l,x,y){return l[0]*x+l[1]*y+l[2];}
+function prod(ls,x,y){return evalLine(ls[0],x,y)*evalLine(ls[1],x,y)*evalLine(ls[2],x,y);}
+const screen=p=>({x:W/2+S*p.x,y:H/2-S*p.y}),world=p=>({x:(p.x-W/2)/S,y:(H/2-p.y)/S});
+function pLine(t){const a=-Math.sin(t),b=Math.cos(t);return [a,b,-a*P.x-b*P.y];}
+function randomP(){const s=Math.min(W/9.6,H/7.6)||1,xmax=W/(2*s)*.82,ymax=H/(2*s)*.82;for(let k=0;k<200;k++){const p={x:rand(-xmax,xmax),y:rand(-ymax,ymax)};if([...L,...M].every(l=>Math.abs(evalLine(l,p.x,p.y))>.16)){P=p;return;}}P={x:rand(-xmax,xmax),y:rand(-ymax,ymax)};}
+function randomDirections(){const a=rand(0,Math.PI);T=[a,a+rand(.4,Math.PI-.4)];}
+function squareGrid(){const d=1.85;L=[-d,0,d].map(y=>[0,1,-y]);M=[-d,0,d].map(x=>[1,0,-x]);zoom=1;drag=null;randomP();schedule();}
+function randomize(){zoom=1;drag=null;const s=Math.min(W/9.6,H/7.6)||1,xmax=W/(2*s)*.84,ymax=H/(2*s)*.84;let accepted=false;for(let attempt=0;attempt<500;attempt++){const theta=rand(-.22,.22),d=rand(1.55,1.95),skew=rand(-.13,.13);function family(angle){return [-1,0,1].map(i=>{const a=angle+rand(-.17,.17);return [Math.cos(a),Math.sin(a),-(i*d+rand(-.32,.32))];});}const a=family(Math.PI/2+theta),b=family(theta+skew),q=a.map(l=>b.map(m=>affine(intersect(l,m)))),all=q.flat();if(all.some(p=>!p||Math.abs(p.x)>xmax||Math.abs(p.y)>ymax))continue;if(all.some((p,i)=>all.slice(0,i).some(r=>Math.hypot(p.x-r.x,p.y-r.y)<.8)))continue;if(q.some(row=>row[1].x-row[0].x<.7||row[2].x-row[1].x<.7))continue;if([0,1,2].some(j=>q[1][j].y-q[0][j].y<.7||q[2][j].y-q[1][j].y<.7))continue;L=a;M=b;accepted=true;break;}if(!accepted){L=[-1.6,0,1.6].map(k=>[0,1,-k+rand(-.15,.15)]);M=[-1.6,0,1.6].map(k=>[1,0,-k+rand(-.15,.15)]);}randomP();randomDirections();schedule();}
+function line(l,color,width){const x=-l[0]*l[2],y=-l[1]*l[2],r=Math.hypot(W,H)/S+Math.hypot(x,y)+2,a=screen({x:x-r*l[1],y:y+r*l[0]}),b=screen({x:x+r*l[1],y:y-r*l[0]});ctx.save();ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.restore();}
+function circle(p,r,fill,stroke,width=1.5){ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+function drawTextLabel(name,color,q){
+ ctx.save();
+ ctx.font='600 15px system-ui';
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.lineJoin='round';
+ ctx.lineWidth=5;
+ ctx.strokeStyle='#fff';
+ ctx.fillStyle=color;
+ ctx.strokeText(name,q.x,q.y);
+ ctx.fillText(name,q.x,q.y);
+ ctx.restore();
+}
+// The geometry is rendered before the labels. Build a summed-area occupancy
+// map of its pixels, so every candidate can be checked in constant time.
+const maskCanvas=document.createElement('canvas');
+const maskCtx=maskCanvas.getContext('2d',{willReadFrequently:true});
+function geometryMask(){
+ const w=Math.ceil(W),h=Math.ceil(H),stride=w+1;
+ if(maskCanvas.width!==w||maskCanvas.height!==h){maskCanvas.width=w;maskCanvas.height=h;}
+ maskCtx.drawImage(canvas,0,0,w,h);
+ const pixels=maskCtx.getImageData(0,0,w,h).data;
+ const sum=new Uint32Array(stride*(h+1));
+ for(let y=0;y<h;y++){
+  let row=0;
+  for(let x=0;x<w;x++){
+   const k=4*(y*w+x);
+   row+=pixels[k]<250||pixels[k+1]<250||pixels[k+2]<250?1:0;
+   sum[(y+1)*stride+x+1]=sum[y*stride+x+1]+row;
+  }
+ }
+ return r=>{
+  const x0=Math.floor(r.x0),y0=Math.floor(r.y0),x1=Math.ceil(r.x1),y1=Math.ceil(r.y1);
+  if(x0<2||y0<2||x1>w-2||y1>h-2)return false;
+  return sum[y1*stride+x1]-sum[y0*stride+x1]-sum[y1*stride+x0]+sum[y0*stride+x0]===0;
+ };
+}
+function labelBox(name,q){
+ ctx.save();ctx.font='600 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ const m=ctx.measureText(name);ctx.restore();
+ // Include the white stroke and a small separation margin.
+ const pad=4.5;
+ return {x0:q.x-Math.max(m.width/2,m.actualBoundingBoxLeft||0)-pad,
+         x1:q.x+Math.max(m.width/2,m.actualBoundingBoxRight||0)+pad,
+         y0:q.y-Math.max(7,m.actualBoundingBoxAscent||0)-pad,
+         y1:q.y+Math.max(7,m.actualBoundingBoxDescent||0)+pad};
+}
+function boxesOverlap(a,b){return a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;}
+function visibleSegment(l){
+ const x=-l[0]*l[2],y=-l[1]*l[2],r=Math.hypot(W,H)/S+Math.hypot(x,y)+2;
+ return {a:screen({x:x-r*l[1],y:y+r*l[0]}),b:screen({x:x+r*l[1],y:y-r*l[0]})};
+}
+function pointInBox(p,b){return p.x>=b.x0&&p.x<=b.x1&&p.y>=b.y0&&p.y<=b.y1;}
+function orient(a,b,c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);}
+function segmentsIntersect(a,b,c,d){
+ const o1=orient(a,b,c),o2=orient(a,b,d),o3=orient(c,d,a),o4=orient(c,d,b),eps=1e-9;
+ if(((o1>eps&&o2<-eps)||(o1<-eps&&o2>eps))&&((o3>eps&&o4<-eps)||(o3<-eps&&o4>eps)))return true;
+ function onSeg(p,q,r){return Math.min(p.x,r.x)-eps<=q.x&&q.x<=Math.max(p.x,r.x)+eps&&Math.min(p.y,r.y)-eps<=q.y&&q.y<=Math.max(p.y,r.y)+eps;}
+ if(Math.abs(o1)<=eps&&onSeg(a,c,b))return true;
+ if(Math.abs(o2)<=eps&&onSeg(a,d,b))return true;
+ if(Math.abs(o3)<=eps&&onSeg(c,a,d))return true;
+ if(Math.abs(o4)<=eps&&onSeg(c,b,d))return true;
+ return false;
+}
+function segmentIntersectsBox(seg,box,pad=0){
+ const b={x0:box.x0-pad,y0:box.y0-pad,x1:box.x1+pad,y1:box.y1+pad};
+ if(pointInBox(seg.a,b)||pointInBox(seg.b,b))return true;
+ const c1={x:b.x0,y:b.y0},c2={x:b.x1,y:b.y0},c3={x:b.x1,y:b.y1},c4={x:b.x0,y:b.y1};
+ return segmentsIntersect(seg.a,seg.b,c1,c2)||segmentsIntersect(seg.a,seg.b,c2,c3)||segmentsIntersect(seg.a,seg.b,c3,c4)||segmentsIntersect(seg.a,seg.b,c4,c1);
+}
+function candidateClear(spec,box,segments,points){
+ if(box.x0<2||box.y0<2||box.x1>W-2||box.y1>H-2)return false;
+ for(const p of points)if(pointInBox(p,{x0:box.x0-10,y0:box.y0-10,x1:box.x1+10,y1:box.y1+10}))return false;
+ for(const s of segments){
+  if(s.id===spec.allowId)continue;
+  if(segmentIntersectsBox(s.seg,box,2.5))return false;
+ }
+ return true;
+}
+function lineLabelSpec(controls,name,color,line,index){
+ if(controls.length!==3)return null;
+ const data=controls.map(p=>({p,s:-line[1]*p.x+line[0]*p.y})).sort((a,b)=>a.s-b.s);
+ const mid=screen(data[1].p);
+ const segments=[data[0].p,data[2].p].map(p=>{
+  const out=screen(p),length=Math.hypot(out.x-mid.x,out.y-mid.y);
+  return {out,length};
+ }).filter(s=>s.length>1e-6).sort((a,b)=>b.length-a.length);
+ if(!segments.length)return null;
+ const candidates=[];
+ for(const [rank,seg] of segments.entries()){
+  for(const t of [.5,.42,.58,.34,.66,.26,.74,.18,.82,.1,.9]){
+   const q={x:mid.x+t*(seg.out.x-mid.x),y:mid.y+t*(seg.out.y-mid.y)};
+   const cost=Math.abs(t-.5)*seg.length+rank*12;
+   candidates.push({q,cost});
+  }
+ }
+ return {name,color,allowId:('def'.includes(name)?'L':'M')+index,candidates};
+}
+function grayLabelSpec(t,name,index){
+ const c=screen(P),tangent={x:Math.cos(t),y:-Math.sin(t)},preferred=index===0?1:-1,candidates=[];
+ for(const sign of [preferred,-preferred])for(const distance of [52,44,60,36,68,76,88,100,116,132]){
+  const q={x:c.x+sign*distance*tangent.x,y:c.y+sign*distance*tangent.y};
+  const cost=Math.abs(distance-52)+(sign===preferred?0:15);
+  candidates.push({q,cost});
+ }
+ return {name,color:'#666',allowId:'T'+index,candidates};
+}
+function placeLabels(specs,segments,points){
+ const options=specs.filter(Boolean).map(spec=>{
+  const candidates=[];
+  for(const c of spec.candidates.sort((a,b)=>a.cost-b.cost)){
+   const box=labelBox(spec.name,c.q);
+   if(!candidateClear(spec,box,segments,points))continue;
+   if(candidates.some(o=>Math.hypot(o.q.x-c.q.x,o.q.y-c.q.y)<4))continue;
+   candidates.push({...c,box});
+   if(candidates.length>=64)break;
+  }
+  return {...spec,candidates};
+ }).sort((a,b)=>a.candidates.length-b.candidates.length);
+ let beam=[{cost:0,placed:[]}];
+ for(const spec of options){
+  const next=[];
+  for(const state of beam){
+   for(const c of spec.candidates){
+    if(state.placed.some(o=>boxesOverlap(o.box,c.box)))continue;
+    next.push({cost:state.cost+c.cost,placed:[...state.placed,{...c,name:spec.name,color:spec.color}]});
+   }
+   next.push({cost:state.cost+100000,placed:state.placed});
+  }
+  next.sort((a,b)=>a.cost-b.cost);beam=next.slice(0,32);
+ }
+ for(const p of beam[0].placed)drawTextLabel(p.name,p.color,p.q);
+ return options.length-beam[0].placed.length;
+}
+function contour(F,width){const nx=Math.ceil(W/3.5),ny=Math.ceil(H/3.5),dx=W/nx,dy=H/ny,stride=nx+1,v=new Float64Array(stride*(ny+1)),f=(x,y)=>F((x-W/2)/S,(H/2-y)/S);for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)v[j*stride+i]=f(i*dx,j*dy);ctx.beginPath();function tri(a,b,c){const hits=[];for(const [u,w] of [[a,b],[b,c],[c,a]]){if((u[2]>=0)===(w[2]>=0))continue;const t=u[2]/(u[2]-w[2]);hits.push([u[0]+t*(w[0]-u[0]),u[1]+t*(w[1]-u[1])]);}if(hits.length===2){ctx.moveTo(...hits[0]);ctx.lineTo(...hits[1]);}}for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*stride+i,x=i*dx,y=j*dy,a=[x,y,v[k]],b=[x+dx,y,v[k+1]],c=[x+dx,y+dy,v[k+stride+1]],d=[x,y+dy,v[k+stride]],e=[x+dx/2,y+dy/2,f(x+dx/2,y+dy/2)];if([b,c,d,e].every(q=>(q[2]>=0)===(a[2]>=0)))continue;tri(a,b,e);tri(b,c,e);tri(c,d,e);tri(d,a,e);}ctx.strokeStyle=purple;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();}
+function render(){queued=false;if(!W||!H)return;S=Math.min(W/9.6,H/7.6)*zoom;
+ const lineWidth=Number($('lineWidth').value),curveWidth=Number($('curveWidth').value);
+ $('lineWidthValue').textContent=lineWidth.toFixed(2).replace(/0$/,'')+' px';$('curveWidthValue').textContent=curveWidth.toFixed(2).replace(/0$/,'')+' px';
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ L.forEach(l=>line(l,'#83a9e9',lineWidth));M.forEach(l=>line(l,'#efab80',lineWidth));
+ const showExtra=$('extra').checked,showCurve=$('curve').checked,showLabels=$('labels').checked;
+ $('extraLegend').style.display=showExtra?'flex':'none';$('curveLegend').style.display=showCurve?'flex':'none';
+ if(showExtra)T.forEach(t=>line(pLine(t),gray,lineWidth));
+const a=prod(L,P.x,P.y),b=prod(M,P.x,P.y),n=Math.max(Math.abs(a),Math.abs(b)),defined=n>1e-10,u=defined?b/n:0,v=defined?-a/n:0,same=(l,m)=>Math.hypot(...cross(l,m))<1e-8,shared=L.some(l=>M.some(m=>same(l,m))),identical=L.every(l=>L.filter(k=>same(k,l)).length===M.filter(k=>same(k,l)).length);
+if(showCurve&&defined&&!identical){if(Math.abs(v)<1e-12)L.forEach(l=>line(l,purple,curveWidth));else if(Math.abs(u)<1e-12)M.forEach(l=>line(l,purple,curveWidth));else contour((x,y)=>u*prod(L,x,y)+v*prod(M,x,y),curveWidth);}
+points=[];let projective=[],visible=0,atInfinity=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++){const h=intersect(L[i],M[j]);if(!h)continue;projective.push(h);const p=affine(h);if(!p){atInfinity++;continue;}const q=screen(p);points.push({i,j,p,q,kind:'intersection'});if(q.x>=0&&q.x<=W&&q.y>=0&&q.y<=H)visible++;if(drag&&drag.kind==='intersection'&&drag.i===i&&drag.j===j)circle(q,13,'#e2e8f0');circle(q,6.1,'#fff',ink,2.1);}const pp=screen(P);circle(pp,10.5,'#f3f4f6');circle(pp,6.9,black,'#fff',1.8);
+let hiddenLabels=0;
+if(showLabels){
+ const blueControlPoints=L.map(l=>M.map(m=>affine(intersect(l,m))).filter(Boolean));
+ const orangeControlPoints=M.map(m=>L.map(l=>affine(intersect(m,l))).filter(Boolean));
+ const specs=[...L.map((l,i)=>lineLabelSpec(blueControlPoints[i],blueNames[i],'#2563eb',l,i)),
+              ...M.map((m,i)=>lineLabelSpec(orangeControlPoints[i],orangeNames[i],'#c2410c',m,i))];
+ if(showExtra)specs.push(...T.map((t,i)=>grayLabelSpec(t,grayNames[i],i)));
+ const segments=[...L.map((l,i)=>({id:'L'+i,seg:visibleSegment(l)})),...M.map((m,i)=>({id:'M'+i,seg:visibleSegment(m)}))];
+ if(showExtra)segments.push(...T.map((t,i)=>({id:'T'+i,seg:visibleSegment(pLine(t))})));
+ const obstaclePoints=[...points.map(o=>o.q),pp];
+ hiddenLabels=placeLabels(specs,segments,obstaclePoints)+specs.filter(s=>!s).length;
+}
+const distinct=projective.filter((p,i)=>!projective.slice(0,i).some(q=>Math.hypot(...cross(p,q))<1e-8)).length,degenerate=distinct!==9||shared;let status=!defined?'The free point is a base point — no unique cubic selected.':identical?'The two products define the same cubic.':degenerate?'Degenerate configuration — uniqueness is not guaranteed.':Math.abs(u)<1e-12||Math.abs(v)<1e-12?'Reducible cubic: one of the original line triples.':'Unique cubic through all ten points.';if(visible<9)status+=' '+visible+'/9 intersections visible.';if(atInfinity)status+=' '+atInfinity+' at infinity.';if(!showCurve)status+=' Cubic hidden.';if(hiddenLabels)status+=' '+hiddenLabels+' label'+(hiddenLabels===1?'':'s')+' hidden to avoid overlap.';if(drag&&drag.kind==='intersection')status+=' Dragging: '+blueNames[drag.i]+' '+(drag.controlL.mode==='translate'?'translates':'rotates')+', '+orangeNames[drag.j]+' '+(drag.controlM.mode==='translate'?'translates':'rotates')+'.';$('status').textContent=status;$('status').style.color=(!defined||degenerate)?'#b45309':'#64748b';$('formula').textContent=defined&&!identical?`${u.toFixed(3)} def ${v<0?'−':'+'} ${Math.abs(v).toFixed(3)} abc = 0`:'';$('formula').style.display=showCurve?'block':'none';}
+function getControl(l,others,grabbedIndex){const q=others.map((m,k)=>{const h=intersect(l,m),p=affine(h);return {k,h,p,s:p?(-l[1]*p.x+l[0]*p.y):null};}).filter(r=>r.p).sort((a,b)=>a.s-b.s);if(q.length===3){const mid=q[1];if(mid.k===grabbedIndex)return {mode:'translate'};const grabbed=q.find(r=>r.k===grabbedIndex);if(grabbed&&Math.hypot(grabbed.p.x-mid.p.x,grabbed.p.y-mid.p.y)>1e-8)return {mode:'rotate',pivot:mid.h};}return {mode:'translate'};}
+function moveLine(original,control,t){if(control.mode==='translate')return [original[0],original[1],-original[0]*t.x-original[1]*t.y];const nl=normalize(cross([t.x,t.y,1],control.pivot));if(!nl)return null;return nl[0]*original[0]+nl[1]*original[1]<0?nl.map(x=>-x):nl;}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(render);}}
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;if(!W||!H)return;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);schedule();}
+function eventPoint(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+function hit(q){const p=screen(P),candidates=[{kind:'free',p:P,q:p},...points],d=o=>Math.hypot(q.x-o.q.x,q.y-o.q.y);candidates.sort((a,b)=>d(a)-d(b));if(d(candidates[0])<17)return candidates[0];if($('extra').checked){const w=world(q),near=T.map((t,index)=>({kind:'extra',index,d:Math.abs(evalLine(pLine(t),w.x,w.y))*S})).sort((a,b)=>a.d-b.d)[0];if(near.d<Math.max(10,Number($('lineWidth').value)/2+4))return near;}return null;}
+canvas.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;const q=eventPoint(e),w=world(q);let h=hit(q);e.preventDefault();if(!h||h.kind==='free'){P={x:w.x,y:w.y};h={kind:'free',p:{...P},q};}drag={...h,start:w,pointer:e.pointerId,L:L.map(l=>l.slice()),M:M.map(l=>l.slice())};if(h.kind==='extra'){drag.angle=T[h.index];drag.startAngle=Math.atan2(w.y-P.y,w.x-P.x);}if(h.kind==='intersection'){drag.controlL=getControl(L[h.i],M,h.j);drag.controlM=getControl(M[h.j],L,h.i);}canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';schedule();});
+canvas.addEventListener('pointermove',e=>{const q=eventPoint(e);if(!drag){canvas.style.cursor=hit(q)?'grab':'crosshair';return;}if(e.pointerId!==drag.pointer)return;const w=world(q);if(drag.kind==='extra'){if(Math.hypot(w.x-P.x,w.y-P.y)*S>12)T[drag.index]=drag.angle+Math.atan2(w.y-P.y,w.x-P.x)-drag.startAngle;schedule();return;}if(drag.kind==='free'){P={x:w.x,y:w.y};}else{const t={x:drag.p.x+w.x-drag.start.x,y:drag.p.y+w.y-drag.start.y},{i,j}=drag,nl=moveLine(drag.L[i],drag.controlL,t),nm=moveLine(drag.M[j],drag.controlM,t);if(nl&&nm){L[i]=nl;M[j]=nm;}}schedule();});
+function end(e){if(drag&&e.pointerId===drag.pointer){drag=null;canvas.style.cursor=hit(eventPoint(e))?'grab':'crosshair';schedule();}}
+['pointerup','pointercancel','lostpointercapture'].forEach(event=>canvas.addEventListener(event,end));$('random').onclick=randomize;$('grid').onclick=squareGrid;$('reset').onclick=()=>{reset();schedule();};$('in').onclick=()=>{zoom=Math.min(5,zoom*1.25);schedule();};$('out').onclick=()=>{zoom=Math.max(.12,zoom/1.25);schedule();};['labels','extra','curve'].forEach(id=>$(id).onchange=schedule);['lineWidth','curveWidth'].forEach(id=>$(id).oninput=schedule);new ResizeObserver(resize).observe(canvas);resize();
+})();
+</script></body></html>
