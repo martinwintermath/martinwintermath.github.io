@@ -67,7 +67,7 @@ Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/diric
 * I will be visiting [Klara Stokes](https://www.umu.se/en/staff/klara-stokes/) at **Umeå University** in the week January 25 -- 29, 2027. I will give a seminar talk on formalization, Lean and polyhedra.
 * I will give a talk in the [Geometry and Topology seminar](https://math.uni.lu/geometry/gt_seminar/?utm_source=chatgpt.com) at the **University of Luxembourg** (February 18, 2027). I will be speaking about Lorentzian rigidity and our new short polyhedral proof of Stoker's conjecture.
 * April 19 -- 23, 2027, Thiago Holleben and I are hosting [Yirong Yang](https://sites.google.com/view/yirongyang/home) at MPI Leipzig.
-* I will be at the [SIAM Conference on Applied Algebraic Geometry](https://www.siam.org/conferences-events/siam-conferences/ag27/) at **Osnabrück University** (July 19 -- 23, 2027). I will be speaking in the minisymposium *"Theoremoids: Machine Mathematics and What We Do With It"*. I am also co-organizing a minisymposium on *"Rigidity Theory"*.
+* I will be at the [SIAM Conference on Applied Algebraic Geometry](https://www.siam.org/conferences-events/siam-conferences/ag27/) at **Osnabrück University** (July 19 -- 23, 2027). I will be speaking in the minisymposium *"Theoremoids: Machine Mathematics and What We Do With It"*. Together with Bernd Schulze, Louis Theran, Anthony Nixon and Matthias Adrian-Himmelmann, we are organizing the minisymposium *"Rigidity Theory, Metric Geometry, and Applications"*.
 
 **Selected publications**
 
