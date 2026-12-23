@@ -18,8 +18,6 @@ Polytopes and Edge-Transitivity*. <br> [[thesis](pdf/phd/thesis.pdf)], [[slides]
 * 2013 -- 2015: Master in Mathematics with Computer Science (minor in Physics) at TU Chemnitz <br> Thesis: *Notes on $P(k)$-graphs and the conjecture of Kotzig*. <br> [[thesis](pdf/master_thesis.pdf)]
 * 2010 -- 2013: Bachelor in Computational Science at TU Chemnitz (Germany)
 
-Or click here for my [full CV](pdf/cv.pdf) (last updated: May 2025).
-
 <!--
 
 * studied Computational Science (Bachelor) and Mathematics with Computer Science (Master) at TU Chemnitz.
