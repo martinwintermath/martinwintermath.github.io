@@ -45,6 +45,7 @@ publications:
       - 'Moritz Stargalla'
       - 'Matthew Sun'
     arxiv: '2607.21651'
+    journal: 'accepted at International Conference on Learning Representations 2027'
     tags: [Neural Networks, Polytopes]
 
   - title: 'Second-order Rigidity Theory of coned polytope frameworks and the stress-flex conjecture from a vector-valued Schläfli formula'

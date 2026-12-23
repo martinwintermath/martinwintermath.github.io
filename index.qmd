@@ -46,6 +46,7 @@ Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/diric
 **What's new**
 
 * **New preprint.** [*"A short polyhedral proof of Stoker's conjecture"*](https://arxiv.org/abs/2612.37511). It complements the recent article [*"A short polyhedral proof of the infinitesimal Stoker conjecture"*](https://arxiv.org/abs/2609.14645). Both are based on the same ideas and present the most elementary known proofs.
+* Our preprint *"Shallower ReLU Network Representations via Exact Linear Algebra"* got accepted at ICLR 2027!
 * Finally, our definition of [**polytopes made it into mathlib**](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Polytope/Basic.html)! This is just the first step, so stay tuned for more.
 * **New preprint.** [*"A relation between Mahler volume and flag number for convex polytopes"*](https://arxiv.org/abs/2610.09990). We give a lower bound for the flag number of a convex polytope in terms of its Mahler volume. It shows that Kalai's flag conjecture is implied by Mahler's conjecture. Assuming the [recently claimed resolution of Mahler's conjecture by OpenAI](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md), this proves Kalai's flag conjecture.
 
@@ -64,6 +65,7 @@ Until 2025 I was [Dirichlet fellow](https://www.math-berlin.de/bms-faculty/diric
 
 <!--* I will participate in the Conference ["Positive Geometry Beyond Physics"](https://www.mis.mpg.de/events/series/positive-geometry-beyond-physics) at **MPI Leipzig** (October 21 -- 23, 2026).
 * I will be at the ["Ten Years Nonlinear Algebra"](https://www.mis.mpg.de/events/series/ten-years-nonlinear-algebra) anniversery conference at **MPI Leipzig** (January 11 -- 12, 2027).-->
+
 * I will be speaking in the [General Algebra Seminar](https://ww2.mini.pw.edu.pl/badania/obszary-badawcze/seminaria/?utm_source=chatgpt.com) at **Warsaw University of Technology** (January 14, 2027). I will be speaking on adjoints, canonical forms and Wachspress coordinates.
 * I will speak in the ["Geometry Lunch Seminar"](https://researchseminars.org/seminar/PSUGeometry) at **Pennsylvania State University** (January 20, 2027). My talk will be on rigidity, polytopes and our resolution of Stoker's conjecture.
 * I will be visiting [Klara Stokes](https://www.umu.se/en/staff/klara-stokes/) at **Umeå University** in the week January 25 -- 29, 2027. I will give a seminar talk on formalization, Lean and polyhedra.
