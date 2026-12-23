@@ -29,7 +29,6 @@ local function filters(topics)
       escaped .. '" aria-pressed="false">' .. escaped .. '</button>'
   end
   html[#html + 1] = [[</div>
-    <p id="talk-results" role="status" aria-live="polite" hidden></p>
   </div>]]
   return pandoc.RawBlock("html", table.concat(html, "\n"))
 end

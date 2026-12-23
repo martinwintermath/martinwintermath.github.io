@@ -3,7 +3,6 @@
   const filters = document.getElementById("talk-filters");
   if (!filters) return;
   const search = document.getElementById("talk-search");
-  const results = document.getElementById("talk-results");
   const empty = document.getElementById("talk-empty");
   const topics = [...filters.querySelectorAll(".talk-topic")];
   const badges = [...document.querySelectorAll("#talks-list .entry-topic-badge")];
@@ -26,19 +25,16 @@
     const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     Object.entries(views).forEach(([key, view]) => { view.hidden = key !== mode; });
     const view = views[mode];
-    let count = 0;
+    let hasMatches = false;
     presentations[mode].forEach(({row, searchable, tags}) => {
       const match = (!selected || tags.includes(selected)) && words.every(word => searchable.includes(word));
       row.hidden = !match;
-      if (match) count++;
+      if (match) hasMatches = true;
     });
     view.querySelectorAll(".talk-entry, .talk-year").forEach(group => {
       group.hidden = !group.querySelector(".talk-presentation:not([hidden])");
     });
-    const filtered = Boolean(words.length || selected);
-    results.hidden = !filtered;
-    results.textContent = filtered ? `${count} matching presentation${count === 1 ? "" : "s"}` : "";
-    empty.hidden = count !== 0;
+    empty.hidden = hasMatches;
   }
 
   function selectTopic(topic) {
