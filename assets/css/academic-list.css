@@ -10,9 +10,12 @@
     padding: 0 0 1rem;
 }
 
-.academic-list-empty {
-    margin: .75rem 0 0;
-    color: #555;
+#publication-filters .academic-list-empty,
+#talk-filters .academic-list-empty {
+    margin: 0;
+    padding-top: 1rem;
+    font-size: .82rem;
+    color: #727270;
 }
 
 #publications-list [hidden],
