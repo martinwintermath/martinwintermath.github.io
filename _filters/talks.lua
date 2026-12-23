@@ -29,6 +29,7 @@ local function filters(topics)
       escaped .. '" aria-pressed="false">' .. escaped .. '</button>'
   end
   html[#html + 1] = [[</div>
+    <p id="talk-empty" class="academic-list-empty" role="status" hidden>No talks match your search.</p>
   </div>]]
   return pandoc.RawBlock("html", table.concat(html, "\n"))
 end
@@ -170,8 +171,7 @@ function Pandoc(doc)
     if div.identifier == "talks-list" then
       div.content = pandoc.List({filters(topics),
         pandoc.Div(year_blocks, pandoc.Attr("talks-by-year", {"talk-view"})),
-        pandoc.Div(group_titles(rows, true), pandoc.Attr("talks-by-title", {"talk-view"}, {hidden = "hidden"})),
-        pandoc.RawBlock("html", '<p id="talk-empty" hidden>No talks match your search.</p>')})
+        pandoc.Div(group_titles(rows, true), pandoc.Attr("talks-by-title", {"talk-view"}, {hidden = "hidden"}))})
       return div
     end
   end})

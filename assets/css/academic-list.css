@@ -10,6 +10,11 @@
     padding: 0 0 1rem;
 }
 
+.academic-list-empty {
+    margin: .75rem 0 0;
+    color: #555;
+}
+
 #publications-list [hidden],
 #talks-list [hidden] {
     display: none !important;

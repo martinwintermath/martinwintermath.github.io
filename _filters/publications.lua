@@ -35,6 +35,7 @@ local function filters(topics)
       escaped .. '" aria-pressed="false">' .. escaped .. '</button>'
   end
   html[#html + 1] = [[</div>
+    <p id="publication-empty" class="academic-list-empty" role="status" hidden>No publications match your search.</p>
   </div>]]
   return pandoc.RawBlock("html", table.concat(html, "\n"))
 end
@@ -132,7 +133,6 @@ function Pandoc(doc)
   for topic in pairs(topic_names) do topics[#topics + 1] = topic end
   table.sort(topics)
   entries:insert(1, filters(topics))
-  entries:insert(pandoc.RawBlock("html", '<p id="publication-empty" hidden>No publications match your search.</p>'))
 
   local authors = {}
   for name in pairs(author_names) do authors[#authors + 1] = name end
