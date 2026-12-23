@@ -57,8 +57,19 @@ function Pandoc(doc)
 
   for _, publication in ipairs(publications) do
     local title = assert(publication.title, "Publication missing title")
-    local blocks = pandoc.List({paragraph("publication-title", {pandoc.Strong(title)})})
+    local title_line = pandoc.Inlines({pandoc.Strong(title)})
     local tags, search_text = {}, {text(title)}
+    for _, tag in ipairs(publication.tags or {}) do
+      local topic = text(tag)
+      topic_names[topic] = true
+      tags[#tags + 1] = topic
+      search_text[#search_text + 1] = topic
+      local escaped = escape_html(topic)
+      title_line:extend({pandoc.Space(), pandoc.RawInline("html",
+        '<button type="button" class="entry-topic-badge" data-topic="' ..
+        escaped .. '" aria-pressed="false" disabled>' .. escaped .. '</button>')})
+    end
+    local blocks = pandoc.List({paragraph("publication-title", title_line)})
     if publication.coauthors and #publication.coauthors > 0 then
       local names = pandoc.Inlines({pandoc.Str("with"), pandoc.Space()})
       for i, author in ipairs(publication.coauthors) do
@@ -112,12 +123,6 @@ function Pandoc(doc)
       blocks:insert(paragraph("publication-links", links))
     end
 
-    for _, tag in ipairs(publication.tags or {}) do
-      local topic = text(tag)
-      topic_names[topic] = true
-      tags[#tags + 1] = topic
-      search_text[#search_text + 1] = topic
-    end
     entries:insert(pandoc.Div(blocks, pandoc.Attr("", {"publication-entry"}, {
       ["data-topics"] = table.concat(tags, "|"),
       ["data-search"] = table.concat(search_text, " ")

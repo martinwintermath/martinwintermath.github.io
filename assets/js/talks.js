@@ -6,6 +6,7 @@
   const results = document.getElementById("talk-results");
   const empty = document.getElementById("talk-empty");
   const topics = [...filters.querySelectorAll(".talk-topic")];
+  const badges = [...document.querySelectorAll("#talks-list .entry-topic-badge")];
   const buttons = [...filters.querySelectorAll(".talk-view-button")];
   const views = {
     year: document.getElementById("talks-by-year"),
@@ -40,11 +41,22 @@
     empty.hidden = count !== 0;
   }
 
-  topics.forEach(button => button.addEventListener("click", () => {
-    selected = button.dataset.topic === selected ? "" : button.dataset.topic;
-    topics.forEach(topic => topic.setAttribute("aria-pressed", String(topic.dataset.topic === selected)));
+  function selectTopic(topic) {
+    selected = topic === selected ? "" : topic;
+    [...topics, ...badges].forEach(button =>
+      button.setAttribute("aria-pressed", String(button.dataset.topic === selected)));
     update();
-  }));
+  }
+
+  topics.forEach(button => button.addEventListener("click", () => selectTopic(button.dataset.topic)));
+  badges.forEach(button => {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      selectTopic(button.dataset.topic);
+      // Reveal the active filter and give focus a stable home when entries disappear.
+      topics.find(topic => topic.dataset.topic === selected)?.focus();
+    });
+  });
   buttons.forEach(button => button.addEventListener("click", () => {
     mode = button.dataset.view;
     buttons.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.view === mode)));

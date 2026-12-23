@@ -80,7 +80,20 @@ local function presentation(row, include_year)
 end
 
 local function entry(rows, include_year)
-  local blocks = pandoc.List({paragraph("talk-title", {pandoc.Strong(rows[1].talk.title)})})
+  local title_line = pandoc.Inlines({pandoc.Strong(rows[1].talk.title)})
+  local seen_tags = {}
+  for _, row in ipairs(rows) do
+    for _, topic in ipairs(row.tags) do
+      if not seen_tags[topic] then
+        seen_tags[topic] = true
+        local escaped = escape_html(topic)
+        title_line:extend({pandoc.Space(), pandoc.RawInline("html",
+          '<button type="button" class="entry-topic-badge" data-topic="' ..
+          escaped .. '" aria-pressed="false" disabled>' .. escaped .. '</button>')})
+      end
+    end
+  end
+  local blocks = pandoc.List({paragraph("talk-title", title_line)})
   for _, row in ipairs(rows) do blocks:insert(presentation(row, include_year)) end
   return pandoc.Div(blocks, pandoc.Attr("", {"talk-entry"}))
 end
