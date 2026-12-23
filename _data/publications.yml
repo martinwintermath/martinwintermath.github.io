@@ -3,6 +3,13 @@
 # journal is optional; omit it for unpublished articles.
 # links, note, and award are optional. Titles and notes support Markdown and LaTeX.
 publications:
+  - title: 'A short polyhedral proof of Stoker''s conjecture'
+    coauthors:
+      - 'Steven J. Gortler'
+      - 'Louis Theran'
+    arxiv: '2612.37511'
+    tags: [Polytopes, Rigidity Theory, Convex Geometry]
+
   - title: 'Rational barycentric coordinates and low degree adjoints'
     coauthors:
       - 'Tom Baumbach'
