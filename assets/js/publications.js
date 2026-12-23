@@ -3,7 +3,6 @@
   const filters = document.getElementById("publication-filters");
   if (!filters) return;
   const search = document.getElementById("publication-search");
-  const results = document.getElementById("publication-results");
   const empty = document.getElementById("publication-empty");
   const topics = [...filters.querySelectorAll(".publication-topic")];
   const badges = [...document.querySelectorAll("#publications-list .entry-topic-badge")];
@@ -15,17 +14,14 @@
 
   function update() {
     const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-    let count = 0;
+    let hasMatches = false;
     entries.forEach((entry, i) => {
       const match = (!selected || entry.dataset.topics.split("|").includes(selected))
         && words.every(word => searchable[i].includes(word));
       entry.hidden = !match;
-      if (match) count++;
+      if (match) hasMatches = true;
     });
-    const filtered = Boolean(words.length || selected);
-    results.hidden = !filtered;
-    results.textContent = filtered ? `${count} matching publication${count === 1 ? "" : "s"}` : "";
-    empty.hidden = count !== 0;
+    empty.hidden = hasMatches;
   }
 
   function selectTopic(topic) {
