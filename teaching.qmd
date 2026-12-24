@@ -29,5 +29,3 @@ title: "Teaching"
 
 ##### Third-year projects #####
  - **2024**: D. E. Türköz, *Properties of Circulants and Related Graphs* (Warwick)
-
-For the full list of my teaching experience, see my [CV](pdf/cv.pdf).

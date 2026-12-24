@@ -25,7 +25,6 @@ Polytopes and Edge-Transitivity*. <br> [[thesis](pdf/phd/thesis.pdf)], [[slides]
 * obtained my PhD in Mathematics at TU Chemnitz.
 * postdoc at the University of Warwick (UK)
 * Dirichlet fellow at TU Berlin
-* (upcoming, April 2025) principal investigator for my DFG project at the  Max-Planck-Institute for Mathematics in the Sciences in Leipzig (Germany).
 
 
 <span class="comingsoon">more coming soon</span>
